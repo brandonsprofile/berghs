@@ -1,7 +1,612 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2f2f2"><title>Beside — Jessica’s prototype</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}body{margin:0;background:#a5a5a5;font-family:Poppins,Arial,sans-serif;color:#111}button,input,select{font:inherit}button{cursor:pointer;border:0}.phone{position:relative;width:min(100%,393px);height:min(852px,100dvh);min-height:600px;margin:auto;background:#f2f2f2;overflow:hidden;border-radius:48px;display:flex;flex-direction:column}.status{height:54px;flex:none;padding:20px 32px 0;display:flex;justify-content:space-between;font:600 15px -apple-system,sans-serif}.app{flex:1;min-height:0;display:flex;flex-direction:column}.nav{height:60px;padding:4px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}.logo{width:122px;height:20px;object-fit:contain}.nav button{background:#ddd;border-radius:30px;padding:10px 12px;font-size:12px;font-weight:600;white-space:nowrap}.nav .back{min-width:58px}.content{padding:12px 20px 24px;overflow:auto;flex:1}.content h1{font-size:32px;line-height:1.08;letter-spacing:-1px;margin:0 0 18px}.content p{line-height:1.35;margin:0 0 18px}.muted{color:#707070;font-size:14px}.card{background:white;border-radius:28px;padding:24px;margin:18px 0}.card h2{font-size:16px;margin:0 0 8px}.card p:last-child{margin-bottom:0}.row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #eee;font-size:14px}.row:last-child{border:0}.row span:last-child{text-align:right;font-weight:600;overflow-wrap:anywhere}.field{display:block;font-weight:600;font-size:14px;margin:20px 0 8px}input,select{width:100%;height:64px;border:1px solid #b5b5b5;border-radius:16px;background:white;padding:0 14px;font-size:16px;color:#111}input:focus,select:focus{outline:2px solid #157f75}.actions{padding:12px 20px max(26px,env(safe-area-inset-bottom));display:grid;gap:10px;flex:none}.primary,.secondary{min-height:64px;border-radius:100px;font-size:16px;font-weight:600;padding:12px 18px}.primary{background:#157f75;color:white}.secondary{background:#cfddda;color:#075f58}.textbtn{background:none;color:#087a70;font-weight:600;padding:12px}.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.welcome .logo{width:244px;height:40px}.welcome h1{margin:30px 0}.balance{background:white;border-radius:32px;padding:28px 20px;margin:10px -20px -24px;min-height:100%}.balance h1{font-size:38px;letter-spacing:-1.5px}.split{display:flex;gap:8px}.split button{flex:1}.activity{background:#f6f6f6;border-radius:24px;padding:16px;margin-top:14px}.transaction{background:white;border-radius:16px;padding:14px;margin-bottom:8px;display:flex;justify-content:space-between;font-size:14px}.callbar{margin:0 20px 4px;background:#d9ebe7;border-radius:20px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex:none}.callbar img{width:44px;height:44px;object-fit:cover;border-radius:12px}.callbar div{flex:1;font-size:12px}.callbar strong{display:block;font-size:14px}.callbar button{background:white;color:#8c2424;border-radius:24px;padding:10px;font-size:12px;font-weight:600}.badge{color:#157f75;font-weight:700}.success{font-size:40px;color:#157f75}.small{font-size:12px}.center{text-align:center}@media(max-width:393px){body{background:#f2f2f2}.phone{border-radius:0;height:100dvh;min-height:0}}
-</style></head><body><main class="phone"><div class="status"><span>9:41</span><span>▮▮▮ ◕ ▰</span></div><div id="app" class="app"></div></main><script>
-const app=document.getElementById('app');let screen='welcome',previous='recipient',call=false,history=[];const data={phone:'',pin:'',recipient:'Sofia Lind',iban:'SE45 5000 0000 0583 9825 7466',amount:'50000',account:'Everyday account · 78,500 SEK',reference:'Gift from J'};const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const logo='<img class="logo" src="assets/beside.svg" alt="Beside">';const button=(label,action,cls='primary')=>`<button class="${cls}" data-action="${action}">${label}</button>`;const field=(label,key,type='text')=>`<label class="field" for="${key}">${label}</label><input id="${key}" name="${key}" type="${type}" value="${esc(data[key])}" autocomplete="off">`;function go(next){history.push(screen);screen=next;render()}function back(){screen=history.pop()||'home';render()}function render(){let title='',body='',actions='',nav=true;const help=()=>button('Call Eric','help','textbtn');switch(screen){case'welcome':nav=false;body=`<div class="content welcome">${logo}<h1>Banking together,<br>on your terms</h1></div>`;actions=button('Enter','phone')+button('Create account','signup','secondary');break;case'signup':title='Create account';body='<p>This prototype demonstrates signing in and sending money. Account creation is not available in this demo.</p>';actions=button('Continue to sign in','phone')+button('Back','back','secondary');break;case'phone':title='What is your phone number?';body=field('Phone number','phone','tel');actions=button('Continue','pin');break;case'pin':title='Enter your PIN';body='<p>Enter your 6-digit PIN to sign in.</p>'+field('PIN','pin','password')+'<p class="muted">For this demo, enter any PIN.</p>';actions=button('Sign in','home');break;case'home':body=`<div class="balance"><p class="muted">Your total balance</p><h1>78,500.00 SEK</h1><div class="split">${button('Pay invoice','invoice')}${button('Send money','recipient')}</div><h2 style="font-size:16px;margin-top:32px">Activity</h2><div class="activity"><div class="transaction"><span>Money added<br><small class="muted">Just now</small></span><strong>+500</strong></div><div class="transaction"><span>Johan William<br><small class="muted">1h ago</small></span><strong>+5,000</strong></div><div class="transaction"><span>7-Eleven<br><small class="muted">12 Feb</small></span><strong>−19.21</strong></div></div></div>`;break;case'invoice':title='Pay invoice';body='<p>This prototype focuses on sending money.</p>';actions=button('Back to your account','home');break;case'recipient':title='Who would you like to send money to?';body='<p>Use the name shown on their bank account.</p>'+field('Recipient name','recipient');actions=button('Continue','iban');break;case'iban':title='Enter their IBAN';body='<p>You can find this in the recipient’s bank details.</p>'+field('IBAN','iban');actions=button('Continue','amount');break;case'amount':title='How much would you like to send?';body=field('Amount in SEK','amount','number')+`<label class="field" for="account">From your account</label><select id="account"><option>Everyday account · 78,500 SEK</option><option>Savings account · 12,000 SEK</option></select>`+field('Reference (optional)','reference');actions=button('Review transfer','review');break;case'help':title='Ask Eric for help';body='<div class="card"><h2>Eric Smith, your trusted helper</h2><p class="muted">Eric can see the transfer details and guide you. Only you can make the transfer.</p></div><p>Eric cannot see your balances, other transactions, PIN or sign-in screens. You can end the call at any time.</p>';actions=button('Call Eric','calling')+button('Not now','back','secondary');break;case'calling':title='Calling Eric…';body='<div class="card"><h2>Sharing has not started</h2><p class="muted">Eric can see your transfer details when he joins.</p></div><p class="center">Waiting for Eric to answer…</p>';actions=button('Eric answers','connect')+button('Cancel call','cancel','secondary');break;case'endcall':title='End your call with Eric?';body='<p>Eric will no longer be able to see your transfer. You can continue on your own.</p>';actions=button('End call','end')+button('Keep talking','back','secondary');break;case'review':title='Review your transfer';body=`<p>Check the details before you send.</p><div class="card"><h2>Transfer details</h2>${[['From',data.account],['To',data.recipient],['IBAN',data.iban],['Amount',Number(data.amount||0).toLocaleString('en-US')+' SEK'],['Fee','0 SEK'],['Reference',data.reference||'None']].map(([a,b])=>`<div class="row"><span>${a}</span><span>${esc(b)}</span></div>`).join('')}</div><p class="muted">You will confirm this transfer on the next screen.</p>`;actions=button('Continue to confirmation','confirm')+button('Edit details','amount','secondary');break;case'confirm':title='Confirm your transfer';body=`<div class="card"><h2>${esc(Number(data.amount||0).toLocaleString('en-US'))} SEK to ${esc(data.recipient)}</h2><p class="muted">From ${esc(data.account)}</p></div><p>By confirming, you authorize this transfer.</p><p class="muted">${call?'Sharing is paused on this screen. Eric cannot see your PIN.':''}</p>`+field('Your PIN','pin','password');actions=button('Confirm and send','success')+button('Back to review','review','secondary');break;case'success':title='Transfer submitted';body=`<div class="success">✓</div><p>Your transfer is being processed.</p><div class="card"><h2>${esc(Number(data.amount||0).toLocaleString('en-US'))} SEK to ${esc(data.recipient)}</h2><div class="row"><span>Status</span><span>Processing</span></div><div class="row"><span>From</span><span>${esc(data.account)}</span></div><div class="row"><span>Reference</span><span>JS-1048</span></div></div><p class="muted">We’ll let you know when the money has been delivered.</p>`;actions=button('Return home','home')+(call?button('End call with Eric','endcall','secondary'):'');break}let header=nav?`<div class="nav">${button('‹ Back','back','back')}${logo}${['signup','phone','pin','home','help','calling','endcall'].includes(screen)?'<span style="width:58px"></span>':help()}</div>`:'';let callbar=call&&!['help','calling','endcall','confirm'].includes(screen)?`<div class="callbar"><img src="assets/eric.png" alt=""><div><strong>Eric is helping</strong>Sharing transfer details</div>${button('End call','endcall','')}</div>`:'';app.innerHTML=header+callbar+(screen==='welcome'?body:`<div class="content">${title?`<h1>${title}</h1>`:''}${body}</div>`)+(actions?`<div class="actions">${actions}</div>`:'');let sel=document.getElementById('account');if(sel)sel.value=data.account;}
-app.addEventListener('input',e=>{if(e.target.name)data[e.target.name]=e.target.value});app.addEventListener('change',e=>{if(e.target.id==='account')data.account=e.target.value});app.addEventListener('click',e=>{const a=e.target.closest('[data-action]')?.dataset.action;if(!a)return;if(a==='back'){back();return}if(a==='help'){previous=screen;go('help');return}if(a==='cancel'){screen=previous;render();return}if(a==='connect'){call=true;screen=previous;render();return}if(a==='end'){call=false;screen=previous==='success'?'success':(history[history.length-1]||'home');render();return}if(a==='endcall'){previous=screen;go('endcall');return}if(['recipient','iban'].includes(screen)&&a!== 'help'&&!data[screen].trim()){document.getElementById(screen).focus();return}if(screen==='amount'&&a==='review'&&Number(data.amount)<=0){document.getElementById('amount').focus();return}go(a)});render();
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f2f2f2">
+  <title>Beside</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --teal:#157f75; --ink:#141414; --muted:#707070; --surface:#fff; --bg:#f2f2f2; --ease-out:cubic-bezier(.23,1,.32,1) }
+    * { box-sizing:border-box }
+    html { -webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%; overscroll-behavior:none }
+    body { min-height:100dvh; margin:0; background:#a5a5a5; color:var(--ink); font-family:Poppins,Arial,sans-serif; display:grid; place-items:center }
+    button,input,select { font:inherit }
+    button { border:0; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; transition:transform 140ms var(--ease-out),filter 140ms ease,opacity 140ms ease }
+    button:active { transform:scale(.97) }
+    button:disabled { cursor:default; opacity:.42 }
+    button:disabled:active { transform:none }
+    @media (hover:hover) and (pointer:fine) { button:not(:disabled):hover { filter:brightness(.9) } .text-action:hover { opacity:.7;filter:none } }
+    @keyframes screen-fade { from { opacity:.18 } to { opacity:1 } }
+    .app.screen-enter { animation:screen-fade 180ms var(--ease-out) both }
+    .app.primer-exit { opacity:0; transition:opacity 180ms var(--ease-out) }
+    @media (prefers-reduced-motion:reduce) {
+      button { transition:opacity 140ms ease,filter 140ms ease }
+      button:active { transform:none }
+      .app.screen-enter { animation-duration:100ms }
+      .app.primer-exit { transition-duration:100ms }
+    }
+
+    .phone { width:min(100%,393px); height:min(852px,100dvh); min-height:600px; margin:auto; overflow:hidden; border-radius:48px; background:var(--bg); display:flex; flex-direction:column }
+    .flow-switcher { position:fixed; z-index:20; top:24px; left:24px; display:flex; gap:4px; padding:4px; border:1px solid rgba(255,255,255,.45); border-radius:100px; background:rgba(255,255,255,.72); box-shadow:0 8px 24px rgba(0,0,0,.12); backdrop-filter:blur(16px) }
+    .flow-switcher button { min-height:36px; padding:8px 14px; border-radius:100px; background:transparent; color:#4d4d4d; font-size:12px; font-weight:600 }
+    .flow-switcher button.active { background:var(--ink); color:white }
+    .status { height:62px; flex:none; position:relative; font:600 17px/22px -apple-system,BlinkMacSystemFont,sans-serif }
+    .status-time { position:absolute; top:21.75px; left:53.25px }
+    .status-levels { position:absolute; top:21px; right:24px; width:95.5px; height:22px; display:flex; align-items:center; justify-content:center; gap:7px; padding:1px 1px 0 0 }
+    .status-levels img { display:block; flex:none }
+    .app { min-height:0; flex:1; display:flex; flex-direction:column }
+    .nav { height:60px; padding:4px 20px 12px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; flex:none }
+    .nav .logo { width:122px; height:20px }
+    .nav-side { display:flex; align-items:center }
+    .nav-side:last-child { justify-content:flex-end }
+    .nav-button { min-height:40px; padding:8px 12px; border-radius:100px; background:#ddd; color:var(--ink); font-size:12px; font-weight:600; white-space:nowrap }
+    .help-action { background:#d9ebe7; color:#075f58 }
+    .logo { display:block; object-fit:contain }
+    .content { min-height:0; flex:1; overflow:auto; overscroll-behavior:contain; padding:12px 20px 24px }
+    h1 { margin:0 0 18px; font-size:24px; line-height:1.05; letter-spacing:-1px }
+    h2 { margin:0; font-size:16px; line-height:1.1 }
+    p { margin:0 0 18px; line-height:1.35 }
+    .muted { color:var(--muted); font-size:14px }
+    .caption { color:var(--muted); font-size:12px; line-height:1.25 }
+    .field { display:block; margin:20px 0 8px; font-size:14px; font-weight:600 }
+    input,select { width:100%; height:64px; border:1px solid #b5b5b5; border-radius:16px; background:#fff; color:var(--ink); caret-color:var(--teal); cursor:text; padding:0 14px; font-size:16px }
+    input:focus,select:focus { outline:2px solid var(--teal); outline-offset:1px }
+    .currency-input { position:relative }
+    .currency-input input { padding-right:64px }
+    .currency-suffix { position:absolute; top:50%; right:16px; color:var(--muted); font-size:14px; font-weight:600; pointer-events:none; transform:translateY(-50%) }
+    .prefix-input { position:relative }
+    .prefix-input input { padding-left:44px }
+    .input-prefix { position:absolute; z-index:1; top:50%; left:16px; color:var(--ink); font-size:16px; font-weight:600; pointer-events:none; transform:translateY(-50%) }
+    .actions { display:grid; gap:10px; flex:none; padding:12px 20px max(26px,env(safe-area-inset-bottom,0px)) }
+    .primary,.secondary,.danger { min-height:64px; border-radius:100px; padding:12px 18px; font-size:16px; font-weight:600 }
+    .primary { background:var(--teal); color:white }
+    .secondary { background:#cfddda; color:#075f58 }
+    .danger { background:#7e2020; color:white }
+    .text-action { background:transparent; color:#087a70; font-weight:600; padding:12px }
+    [data-action="forgot-pin"] { display:block; margin-top:-18px; padding:6px 12px }
+    .card { overflow:hidden; margin:18px 0; border-radius:28px; background:var(--surface) }
+    .card-section { padding:22px 24px }
+    .card-section + .card-section { border-top:1px solid #e7e7e7 }
+    .card-section h2 { margin-bottom:8px }
+    .card-section p:last-child { margin-bottom:0 }
+    .help-summary h2:not(:first-child) { margin-top:18px }
+    .review-card .card-section { padding-top:8px; padding-bottom:8px }
+    .review-card .details { margin-top:0 }
+    .details { margin-top:10px }
+    .detail-row { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #ededed; font-size:14px }
+    .detail-row:last-child { border:0 }
+    .detail-row span:first-child { color:var(--muted) }
+    .detail-row strong { max-width:66%; text-align:right; overflow-wrap:anywhere }
+
+    .welcome { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center }
+    .welcome .logo { width:244px; height:40px }
+    .welcome h1 { margin:32px 0 0 }
+    .primer { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center }
+    .primer-avatar { width:72px; height:72px; border:3px solid white; border-radius:50%; object-fit:cover; box-shadow:0 8px 24px rgba(0,0,0,.12) }
+    .primer h1 { margin:20px 0 0 }
+    .home-nav { height:60px; padding:4px 20px 12px; display:grid; grid-template-columns:40px 1fr 64px; align-items:center; gap:12px; flex:none }
+    .home-nav .logo { width:122px; height:20px; justify-self:center }
+    .home-avatar { width:40px; height:40px; border:2px solid white; border-radius:50%; object-fit:cover }
+    .home-help { min-height:40px; border-radius:100px; background:#ddd; font-size:12px; font-weight:600 }
+    .home-content { min-height:0; flex:1; position:relative; overflow:hidden }
+    .debit-card { position:absolute; top:0; left:20px; width:353px; height:223px; border-radius:24px; object-fit:cover; box-shadow:0 10px 21px rgba(32,67,137,.1) }
+    .dashboard { position:absolute; inset:72px 0 0; overflow:hidden; padding:32px 20px; border-radius:32px 32px 0 0; background:white; box-shadow:0 18px 40px rgba(0,0,0,.1) }
+    .dashboard h1 { margin:8px 0 28px; font-size:40px; letter-spacing:-1.5px }
+    .balance-decimals { color:#8a8a8a }
+    .button-row { display:flex; gap:8px }
+    .button-row button { flex:1 }
+    .activity { margin-top:8px; padding:14px 14px 12px; border-radius:24px; background:#f6f6f6 }
+    .transaction { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:7px; padding:10px 12px; border-radius:16px; background:#fff; font-size:14px }
+    .transaction-main { min-width:0; display:flex; align-items:center; gap:10px }
+    .merchant-icon { width:32px; height:32px; flex:none; display:grid; place-items:center; overflow:hidden; border-radius:10px; background:#f1f2f4 }
+    .merchant-icon img { display:block; width:23px; height:23px; object-fit:contain }
+    .merchant-icon.nordea img { width:26px }
+    .merchant-icon.apple { background:#f0f0f0 }
+    .merchant-icon.apple img { width:18px; height:18px }
+    .merchant-icon.circle-k img { width:27px }
+    .transaction-copy { min-width:0 }
+    .transaction-copy span,.transaction-copy small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+    .transaction-copy span { font-weight:600 }
+    .transaction-copy small { margin-top:2px; color:var(--muted); font-size:11px }
+    .transaction-amount { flex:none; font-size:13px }
+    .transaction-amount.positive { color:#087a70 }
+    .see-all { display:block; margin:12px auto 0; padding:10px 16px; border:1px solid var(--teal); border-radius:100px; background:white; color:var(--teal); font-size:14px; font-weight:700 }
+    .call-bar { display:flex; align-items:center; gap:10px; margin:0 20px 6px; padding:10px 12px; border-radius:18px; background:#d9ebe7; flex:none }
+    .call-bar img { width:40px; height:40px; border-radius:12px; object-fit:cover }
+    .call-copy { min-width:0; flex:1; font-size:11px; color:#49615e }
+    .call-copy strong { display:block; color:#123d39; font-size:13px }
+    .call-bar button { padding:9px 11px; border-radius:100px; background:white; color:#7e2020; font-size:11px; font-weight:700 }
+    .calling-header { height:112px; flex:none; display:flex; justify-content:center; padding-top:42px }
+    .calling-header .logo { width:122px; height:20px }
+    .calling-screen { min-height:0; display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; padding:0 20px 74px; text-align:center; overflow:hidden }
+    .calling-avatar { width:96px; height:96px; border-radius:50%; object-fit:cover }
+    .calling-title { margin:26px 0 0; font-size:32px }
+    .calling-dots { display:inline-flex; width:24px; justify-content:flex-start }
+    .calling-dots i { font-style:normal; opacity:.2; animation:calling-dot 1.2s linear infinite }
+    .calling-dots i:nth-child(2) { animation-delay:200ms }
+    .calling-dots i:nth-child(3) { animation-delay:400ms }
+    @keyframes calling-dot { 0%,60%,100% { opacity:.2 } 30% { opacity:1 } }
+    .eric-view { position:relative; min-height:0; flex:1 }
+    .eric-share-surface { position:absolute; top:0; left:20px; width:353px; height:686px; overflow:hidden; border:1px solid #c7c7cc; border-radius:32px; background:white }
+    .shared-screen-header { height:62px; display:flex; align-items:center; gap:10px; padding:0 18px; border-bottom:1px solid #ededed }
+    .shared-screen-header img { width:32px; height:32px; border-radius:50%; object-fit:cover }
+    .shared-screen-header div { min-width:0; flex:1 }
+    .shared-screen-header strong,.shared-screen-header span { display:block }
+    .shared-screen-header strong { font-size:13px }
+    .shared-screen-header span { color:var(--muted); font-size:10px }
+    .live-badge { flex:none; padding:5px 8px; border-radius:100px; background:#d9ebe7; color:#075f58; font-size:10px; font-weight:700 }
+    .shared-screen-body { padding:22px 18px }
+    .shared-screen-body h2 { margin-bottom:14px; font-size:20px }
+    .shared-transfer-card { padding:4px 16px; border-radius:20px; background:#f5f5f5 }
+    .shared-transfer-row { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid #ddd; font-size:11px }
+    .shared-transfer-row:last-child { border-bottom:0 }
+    .shared-transfer-row span { color:var(--muted) }
+    .shared-transfer-row strong { max-width:66%; text-align:right }
+    .shared-private { height:calc(100% - 62px); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px; text-align:center }
+    .shared-private-mark { width:48px; height:48px; margin-bottom:16px; border-radius:50%; background:#d9ebe7; color:#075f58; display:grid; place-items:center; font-size:22px; font-weight:700 }
+    .shared-private p { margin-top:8px; color:var(--muted); font-size:12px }
+    .remote-cursor { position:absolute; top:167px; right:31px; width:40px; height:40px; border:1px solid black; border-radius:50%; background:white; display:grid; place-items:center; box-shadow:0 2px 8px rgba(0,0,0,.14) }
+    .remote-cursor::after { content:''; width:28px; height:28px; border:1px solid black; border-radius:50%; background:black }
+    .eric-controls { position:absolute; top:698px; left:20px; width:353px; display:flex; align-items:flex-start; justify-content:center; gap:40px }
+    .eric-control { width:64px; padding:0; background:transparent; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10px; font-weight:600 }
+    .control-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:50% }
+    .control-icon img { width:24px; height:24px }
+    .eric-control.end .control-icon { width:56px; height:56px; background:#e20000 }
+    .eric-control.active .control-icon { background:#d5d5d5 }
+    .eric-complete-toast { position:absolute; z-index:2; top:0; left:20px; width:353px; padding:18px 20px; border-radius:16px; background:var(--teal); color:white; text-align:center; font-size:14px; font-weight:600; box-shadow:0 10px 22px rgba(85,98,70,.1) }
+    .eric-ended { min-height:0; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 20px 32px }
+    .eric-ended img { width:56px; height:56px }
+    .eric-ended h1 { margin:20px 0 0 }
+    .eric-ended-actions { width:100%; display:grid; gap:16px; margin-top:auto }
+    .eric-call-state { min-height:0; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 20px 32px; text-align:center }
+    .eric-call-state .logo { width:122px; height:20px; margin-bottom:auto }
+    .eric-caller-avatar { width:96px; height:96px; border-radius:50%; object-fit:cover }
+    .eric-call-state h1 { margin:22px 0 8px }
+    .eric-call-state p { max-width:300px; color:var(--muted); font-size:13px }
+    .eric-call-actions { width:100%; display:grid; gap:12px; margin-top:auto }
+    .phone.eric-incoming { background:#0968bb url('assets/incoming-call-bg.png') top center/393px 861px no-repeat }
+    .phone.eric-connecting { background:#000 }
+    .phone.eric-incoming .status,.phone.eric-connecting .status { color:white }
+    .phone.eric-incoming .status-levels img,.phone.eric-connecting .status-levels img { filter:brightness(0) invert(1) }
+    .eric-incoming-screen { position:relative; min-height:0; flex:1; color:white }
+    .incoming-brand { position:absolute; top:40px; left:20px; width:353px; display:flex; flex-direction:column; align-items:center; gap:8px }
+    .incoming-brand-row { display:flex; align-items:center; gap:8px }
+    .incoming-brand-row span { color:rgba(255,255,255,.5); font:600 24px/36px -apple-system,BlinkMacSystemFont,sans-serif }
+    .incoming-symbol { width:40px; height:28px; padding:4px; border-radius:8px; background:black }
+    .incoming-symbol img { display:block; width:32px; height:20px }
+    .incoming-brand h1 { margin:0; color:white; font-size:32px }
+    .incoming-answer-hotspot { position:absolute; left:31px; bottom:66px; width:329px; height:84px; border-radius:100px; background:transparent }
+    .eric-connecting-screen { position:relative; min-height:0; flex:1; color:white; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:30px; text-align:center }
+    .eric-connecting-screen h1 { margin:0 0 8px; color:white; font-size:32px }
+    .eric-connecting-screen p { margin:0; color:white; font:600 16px/1 -apple-system,BlinkMacSystemFont,sans-serif }
+    .connecting-end { position:absolute; bottom:32px; width:56px; height:56px; display:grid; place-items:center; border-radius:50%; background:#e20000 }
+    .connecting-end img { width:40px; height:40px }
+    .pin-dots { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:22px 6px }
+    .pin-dot { height:50px; border-radius:12px; background:white; display:grid; place-items:center; font-size:22px }
+    .pin-dot.filled::after { content:'•' }
+    .confirm-content { padding-top:4px }
+    .confirm-content h1 { margin-bottom:6px }
+    .confirm-content > p { margin-bottom:18px }
+    .confirm-content .pin-dots { margin:0 6px 10px }
+    .confirm-authorization { margin:8px 8px 0; color:var(--muted); font-size:11px; text-align:center }
+    .keypad { height:318px; flex:none; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:24px 8px 28px; border-radius:28px 28px 0 0; background:#dfe2e6 }
+    .keypad button { min-height:50px; border-radius:9px; background:white; color:#111; font:400 22px/1 -apple-system,BlinkMacSystemFont,sans-serif }
+    .keypad .empty { visibility:hidden }
+    .keypad .delete { background:transparent; font-size:25px }
+    .qwerty { height:342px; flex:none; padding:0 8px 10px; border-radius:28px 28px 0 0; background:#dfe2e6; font-family:-apple-system,BlinkMacSystemFont,sans-serif }
+    .suggestions { height:49px; display:grid; grid-template-columns:repeat(3,1fr); align-items:center; color:#111; font-size:17px; text-align:center }
+    .suggestions span+span { border-left:1px solid rgba(90,95,105,.08) }
+    .key-row { display:flex; justify-content:center; gap:6px; margin-bottom:12px }
+    .key-row button { width:32px; height:44px; padding:0; border-radius:8px; background:white; color:#54565a; box-shadow:0 1px 0 rgba(0,0,0,.12); font:400 22px/1 -apple-system,BlinkMacSystemFont,sans-serif }
+    .key-row .wide-key { width:45px; background:#f7f7f8; color:#53565b; font-size:22px }
+    .key-row .keyboard-switch { width:91px; font-size:16px }
+    .key-row .space-key { width:181px; font-size:16px }
+    .key-row .return-key { width:92px; background:#0a84ff; color:white; font-size:24px }
+    .keyboard-footer { height:58px; display:flex; align-items:center; justify-content:space-between; padding:2px 28px 0; color:#68718c; font-size:25px }
+    .mic-icon { position:relative; width:13px; height:21px; border:2px solid currentColor; border-radius:9px }
+    .mic-icon::before { content:''; position:absolute; left:50%; bottom:-7px; width:19px; height:11px; border:2px solid currentColor; border-top:0; border-radius:0 0 12px 12px; transform:translateX(-50%) }
+    .mic-icon::after { content:''; position:absolute; left:50%; bottom:-11px; width:2px; height:5px; background:currentColor; transform:translateX(-50%) }
+    .saved-list,.account-list { display:grid; gap:10px; margin-top:18px }
+    .saved-recipient,.account-option { width:100%; padding:16px 18px; border:1px solid #d3d3d3; border-radius:18px; background:white; color:var(--ink); text-align:left }
+    .saved-recipient strong,.account-option strong { display:block; font-size:15px }
+    .saved-recipient span,.account-option span { display:block; margin-top:4px; color:var(--muted); font-size:12px }
+    .account-option.selected { border-color:var(--teal); background:#e8f2f0 }
+    .action-note { margin:0 8px 2px; color:#075f58; font-size:12px; font-weight:600; line-height:1.3; text-align:center }
+    .success-content { padding-top:40px }
+    .success-content .success-mark { margin-bottom:16px }
+    .progress-wrap { display:flex; flex:1; flex-direction:column; justify-content:center; padding:0 20px; text-align:center }
+    .progress { height:10px; overflow:hidden; border-radius:100px; background:#d7d7d7 }
+    .progress span { display:block; width:40%; height:100%; border-radius:inherit; background:var(--teal); animation:progress 900ms var(--ease-out) forwards }
+    @keyframes progress { to { width:100% } }
+    .success-mark { width:56px; height:56px; margin-bottom:18px; border-radius:50%; background:#d9ebe7; color:#075f58; display:grid; place-items:center; font-size:26px; font-weight:700 }
+    .toast { margin:0 20px 8px; padding:18px; border-radius:18px; background:var(--teal); color:white; text-align:center; font-size:14px; font-weight:600; cursor:pointer; opacity:1; transform:translateY(0); transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out) }
+    .toast.toast-exit { opacity:0; transform:translateY(-25%); pointer-events:none }
+    @starting-style { .toast { opacity:0; transform:translateY(-25%) } }
+    @media (prefers-reduced-motion:reduce) { .toast { transform:none; transition:opacity 140ms ease } .toast.toast-exit { transform:none } .calling-dots i { animation:none; opacity:1 } }
+    @media (max-width:700px) { .flow-switcher { display:none } }
+    @media (max-width:393px) { body { background:var(--bg) } .phone { height:100dvh; min-height:0; border-radius:0 } }
+  </style>
+</head>
+<body>
+  <div class="flow-switcher" aria-label="Prototype flow">
+    <button type="button" class="active" data-flow="jessica">Jessica</button>
+    <button type="button" data-flow="eric">Eric helping Jessica</button>
+    <button type="button" data-flow="adam">Eric Helping Adam</button>
+  </div>
+  <main class="phone">
+    <div class="status" aria-label="9:41, cellular signal, Wi-Fi and battery">
+      <span class="status-time">9:41</span>
+      <span class="status-levels"><img src="assets/cellular.svg" alt=""><img src="assets/wifi.svg" alt=""><img src="assets/battery.svg" alt=""></span>
+    </div>
+    <div id="app" class="app"></div>
+  </main>
+  <script>
+    const app = document.getElementById('app');
+    const phoneFrame = document.querySelector('.phone');
+    const flowSwitcher = document.querySelector('.flow-switcher');
+    const logo = '<img class="logo" src="assets/beside.svg" alt="Beside">';
+    const state = {
+      view:'jessica', screen:'welcome', history:[], previous:'recipient', call:false, callIncoming:false, toast:'',
+      ericEnded:false, ericMuted:false, ericConnecting:false,
+      phone:'', loginPin:'', transferPin:'', recipient:'Anna Berg',
+      iban:'0002118437466', amount:'',
+      account:'Your everyday account · 78,500 SEK available', reference:'', balance:78500
+    };
+    let renderedScreen = null;
+    let toastDismissTimer;
+    let toastRemoveTimer;
+    let primerHoldTimer;
+    let primerExitTimer;
+    let ericConnectTimer;
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const money = () => Number(state.amount || 0).toLocaleString('en-US');
+    const balance = () => Number(state.balance).toLocaleString('en-US');
+    const ibanValue = () => `SEK${state.iban}`;
+    const button = (label, action, className='primary', disabled=false) => `<button class="${className}" data-action="${action}" ${disabled?'disabled':''}>${label}</button>`;
+    const nav = (showHelp=false) => `<div class="nav"><div class="nav-side">${button('‹ Back','back','nav-button')}</div>${logo}<div class="nav-side">${showHelp&&!state.call?button('Get help','help','nav-button help-action'):''}</div></div>`;
+    const callBar = () => state.call ? `<div class="call-bar"><img src="assets/eric.png" alt="Eric Smith"><div class="call-copy"><strong>Eric is helping you</strong>Viewing this transfer only</div>${button('End help','end-help','')}</div>` : '';
+    const keypad = target => `<div class="keypad" aria-label="Number keyboard" data-keypad="${target}">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(key => key===''?'<span class="empty" aria-hidden="true"></span>':`<button type="button" class="${key==='⌫'?'delete':''}" data-key="${key}" aria-label="${key==='⌫'?'Delete':key}">${key}</button>`).join('')}</div>`;
+    const qwerty = target => {
+      const row = keys => `<div class="key-row">${keys.map(key=>`<button type="button" data-key="${key}">${key}</button>`).join('')}</div>`;
+      return `<div class="qwerty" aria-label="Text keyboard" data-keypad="${target}"><div class="suggestions"><span>“The”</span><span>the</span><span>to</span></div>${row(['q','w','e','r','t','y','u','i','o','p'])}${row(['a','s','d','f','g','h','j','k','l'])}<div class="key-row"><button class="wide-key" type="button" data-key="shift" aria-label="Shift">⇧</button>${['z','x','c','v','b','n','m'].map(key=>`<button type="button" data-key="${key}">${key}</button>`).join('')}<button class="wide-key" type="button" data-key="⌫" aria-label="Delete">⌫</button></div><div class="key-row"><button class="keyboard-switch" type="button" data-key="shift">ABC</button><button class="space-key" type="button" data-key="space">space</button><button class="return-key" type="button" data-key="return">↩</button></div><div class="keyboard-footer" aria-hidden="true"><span>☺</span><span class="mic-icon"></span></div></div>`;
+    };
+    const pinDots = value => `<div class="pin-dots" aria-label="${value.length} of 6 digits entered">${Array.from({length:6},(_,i)=>`<span class="pin-dot ${i<value.length?'filled':''}"></span>`).join('')}</div>`;
+    const detailRows = rows => `<div class="details">${rows.map(([label,value])=>`<div class="detail-row"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`).join('')}</div>`;
+
+    function go(screen, remember=true) {
+      if (remember) state.history.push(state.screen);
+      state.screen = screen;
+      render();
+    }
+    function back() {
+      state.screen = state.history.pop() || 'home';
+      render();
+    }
+    function dismissToast() {
+      clearTimeout(toastDismissTimer);
+      const toast = app.querySelector('.toast');
+      if (!toast) { state.toast=''; return; }
+      toast.classList.add('toast-exit');
+      toastRemoveTimer = setTimeout(() => { state.toast=''; render(); }, 180);
+    }
+    function showToast(message) {
+      clearTimeout(toastDismissTimer);
+      clearTimeout(toastRemoveTimer);
+      state.toast = message;
+      render();
+      toastDismissTimer = setTimeout(dismissToast, 2400);
+    }
+    function showPrimer() {
+      clearTimeout(primerHoldTimer);
+      clearTimeout(primerExitTimer);
+      state.screen = 'primer';
+      render();
+      primerHoldTimer = setTimeout(() => {
+        if (state.screen !== 'primer') return;
+        app.classList.remove('screen-enter');
+        app.classList.add('primer-exit');
+        primerExitTimer = setTimeout(() => {
+          if (state.screen !== 'primer') return;
+          app.classList.remove('primer-exit');
+          state.screen = 'home';
+          state.history = [];
+          render();
+        }, 180);
+      }, 1600);
+    }
+    function transferDetails() {
+      return detailRows([
+        ['From',state.account.split(' · ')[0]], ['To',state.recipient], ['IBAN',ibanValue()],
+        ['Amount',`${money()} SEK`], ['Fee','0 SEK'], ['Reference',state.reference || 'None']
+      ]);
+    }
+
+    function updateFlowSwitcher() {
+      flowSwitcher.querySelectorAll('[data-flow]').forEach(control => {
+        control.classList.toggle('active', control.dataset.flow === state.view);
+      });
+    }
+
+    function sharedJessicaScreen() {
+      const privateStep = ['welcome','phone','login-pin','primer','confirm'].includes(state.screen);
+      const header = `<div class="shared-screen-header"><img src="assets/jessica.png" alt="Jessica"><div><strong>Jessica’s screen</strong><span>Read-only help session</span></div><span class="live-badge">Live</span></div>`;
+      if (privateStep) {
+        return header + `<div class="shared-private"><div class="shared-private-mark">✓</div><h2>Sharing paused</h2><p>Jessica is completing a private step. You cannot see passwords or authentication screens.</p></div>`;
+      }
+      const titles = {
+        recipient:'Choosing a recipient', 'recipient-new':'Entering recipient details', iban:'Entering account number',
+        account:'Choosing an account', amount:'Entering an amount', reference:'Adding a message',
+        review:'Reviewing the transfer', help:'Starting the help session', calling:'Connecting the call',
+        success:'Transfer submitted', sending:'Sending the transfer', home:'Jessica’s dashboard'
+      };
+      const rows = [
+        ['Recipient',state.recipient || 'Not selected'],
+        ['Account number',state.iban ? ibanValue() : 'Not entered'],
+        ['From',state.account.split(' · ')[0]],
+        ['Amount',state.amount ? `${money()} SEK` : 'Not entered'],
+        ['Message',state.reference || 'None']
+      ].map(([label,value]) => `<div class="shared-transfer-row"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`).join('');
+      return header + `<div class="shared-screen-body"><h2>${titles[state.screen] || 'Transfer in progress'}</h2><div class="shared-transfer-card">${rows}</div></div>`;
+    }
+
+    function renderEric() {
+      const renderKey = `eric:${state.ericEnded}:${state.callIncoming}:${state.ericConnecting}:${state.call}:${state.screen}`;
+      const screenChanged = renderedScreen !== renderKey;
+      phoneFrame.classList.toggle('eric-incoming', state.callIncoming && !state.ericConnecting);
+      phoneFrame.classList.toggle('eric-connecting', state.ericConnecting);
+      if (state.ericEnded) {
+        app.innerHTML = `<div class="eric-ended"><img src="assets/session-check.svg" alt=""><h1>Session has ended</h1><div class="eric-ended-actions">${button('Back to home','eric-back-home')}${button('Close','close-eric','secondary')}</div></div>`;
+      } else if (state.ericConnecting) {
+        app.innerHTML = `<div class="eric-connecting-screen"><div><h1>Jessica</h1><p>Connecting...</p></div><button class="connecting-end" data-action="cancel-eric-connect" aria-label="End call"><img src="assets/eric-end-call.svg" alt=""></button></div>`;
+      } else if (state.callIncoming) {
+        app.innerHTML = `<div class="eric-incoming-screen"><div class="incoming-brand"><div class="incoming-brand-row"><span class="incoming-symbol"><img src="assets/beside-symbol.svg" alt="Beside"></span><span>Beside Video...</span></div><h1>Jessica</h1></div><button class="incoming-answer-hotspot" data-action="accept-eric-call" aria-label="Slide to answer"></button></div>`;
+      } else if (!state.call) {
+        app.innerHTML = `<div class="eric-call-state">${logo}<div><h1>No active help request</h1><p>Jessica needs to call you before her shared screen appears.</p></div></div>`;
+      } else {
+        const completed = state.screen === 'success' ? '<div class="eric-complete-toast">✓&nbsp;&nbsp; Jessica completed her payment</div>' : '';
+        app.innerHTML = `<div class="eric-view">${completed}<div class="eric-share-surface">${sharedJessicaScreen()}</div>${['welcome','phone','login-pin','primer','confirm'].includes(state.screen)?'':'<div class="remote-cursor" aria-hidden="true"></div>'}<div class="eric-controls"><button class="eric-control ${state.ericMuted?'active':''}" data-action="eric-mute"><span class="control-icon"><img src="assets/eric-mic.svg" alt=""></span><span>${state.ericMuted?'Unmute':'Mute'}</span></button><button class="eric-control end" data-action="end-eric-session"><span class="control-icon"><img src="assets/eric-end-call.svg" alt=""></span><span>End</span></button></div></div>`;
+      }
+      app.classList.remove('primer-exit','screen-enter');
+      if (screenChanged) {
+        void app.offsetWidth;
+        app.classList.add('screen-enter');
+      }
+      renderedScreen = renderKey;
+      updateFlowSwitcher();
+    }
+
+    function renderAdam() {
+      const renderKey = 'adam';
+      const screenChanged = renderedScreen !== renderKey;
+      phoneFrame.classList.remove('eric-incoming','eric-connecting');
+      app.innerHTML = `<div class="content welcome">${logo}<h1>Eric Helping Adam</h1></div>`;
+      app.classList.remove('primer-exit','screen-enter');
+      if (screenChanged) {
+        void app.offsetWidth;
+        app.classList.add('screen-enter');
+      }
+      renderedScreen = renderKey;
+      updateFlowSwitcher();
+    }
+
+    function render() {
+      if (state.view === 'eric') return renderEric();
+      if (state.view === 'adam') return renderAdam();
+      phoneFrame.classList.remove('eric-incoming','eric-connecting');
+      const renderKey = `jessica:${state.screen}`;
+      const screenChanged = renderedScreen !== renderKey;
+      let title='', body='', actions='', header='', bottom='';
+      const transferScreen = ['recipient','recipient-new','iban','account','amount','reference','review','confirm'].includes(state.screen);
+      const connectedBar = state.call && !['help','calling','end-help','confirm','sending'].includes(state.screen) ? callBar() : '';
+
+      switch (state.screen) {
+        case 'welcome':
+          body = `<div class="content welcome">${logo}<h1>Banking together, on your terms.</h1></div>`;
+          actions = button('Enter','phone') + button('Create Beside account','phone','text-action');
+          break;
+        case 'phone':
+          header = nav();
+          title = 'What is your phone number?';
+          body = `<label class="field" for="phone">Phone number</label><input id="phone" name="phone" type="text" inputmode="none" value="${escapeHtml(state.phone)}">`;
+          actions = button('Continue','login-pin','primary',state.phone.length<6);
+          bottom = keypad('phone');
+          break;
+        case 'login-pin':
+          header = nav();
+          title = 'Enter your PIN';
+          body = '<p>Enter your 6-digit PIN to sign in.</p>' + pinDots(state.loginPin) + '<button class="text-action" data-action="forgot-pin">Forgot PIN code?</button>';
+          actions = button('Sign in','login-complete','primary',state.loginPin.length<6);
+          bottom = keypad('loginPin');
+          break;
+        case 'primer':
+          body = '<div class="content primer"><img class="primer-avatar" src="assets/jessica.png" alt="Jessica"><h1>Welcome, Jessica</h1></div>';
+          break;
+        case 'home':
+          header = `<div class="home-nav"><img class="home-avatar" src="assets/jessica.png" alt="Jessica">${logo}${button('Help','home','home-help')}</div>`;
+          body = `<div class="home-content"><img class="debit-card" src="assets/debit-card.png" alt="Your debit card"><div class="dashboard"><span class="muted">Total Balance</span><h1>${balance()}<span class="balance-decimals">.00</span> SEK</h1><div class="button-row">${button('Pay invoice','home')}${button('Send money','recipient')}</div><h2 style="margin-top:24px">Activity</h2><div class="activity"><div class="transaction"><div class="transaction-main"><div class="merchant-icon nordea"><img src="assets/nordea.svg" alt="Nordea"></div><div class="transaction-copy"><span>Bank transfer</span><small>From Johan William · Just now</small></div></div><strong class="transaction-amount positive">+5,000</strong></div><div class="transaction"><div class="transaction-main"><div class="merchant-icon apple"><img src="assets/apple.svg" alt="Apple"></div><div class="transaction-copy"><span>Apple</span><small>iCloud+ · Today</small></div></div><strong class="transaction-amount">−39.00</strong></div><div class="transaction"><div class="transaction-main"><div class="merchant-icon circle-k"><img src="assets/circle-k.svg" alt="Circle K"></div><div class="transaction-copy"><span>Circle K</span><small>Fuel · Yesterday</small></div></div><strong class="transaction-amount">−684.50</strong></div><div class="transaction"><div class="transaction-main"><div class="merchant-icon"><img src="assets/7-eleven.svg" alt="7-Eleven"></div><div class="transaction-copy"><span>7-Eleven</span><small>Sveavägen · 12 Feb</small></div></div><strong class="transaction-amount">−89.00</strong></div>${button('See all','home','see-all')}</div></div></div>`;
+          break;
+        case 'recipient':
+          header = nav(true); title = 'Who would you like to send money to?';
+          body = `<p>Select a saved recipient.</p><div class="saved-list"><button class="saved-recipient" data-recipient="Anna Berg" data-iban="0002118437466"><strong>Anna Berg</strong><span>Saved recipient · IBAN ending 7466</span></button><button class="saved-recipient" data-recipient="Johan William" data-iban="0002118251842"><strong>Johan William</strong><span>Saved recipient · IBAN ending 1842</span></button></div>`;
+          actions = button('Enter a new recipient','recipient-new','secondary');
+          break;
+        case 'recipient-new':
+          header = nav(true); title = 'Enter recipient name';
+          body = `<p>Use the name shown on their bank account.</p><input id="recipient" name="recipient" type="text" aria-label="Recipient name" value="${escapeHtml(state.recipient)}" autocomplete="off">`;
+          actions = button('Continue','iban','primary',!state.recipient.trim());
+          bottom = qwerty('recipient');
+          break;
+        case 'iban':
+          header = nav(true); title = 'Enter their IBAN';
+          body = `<div class="prefix-input"><span class="input-prefix" aria-hidden="true">SEK</span><input id="iban" name="iban" type="text" inputmode="none" aria-label="IBAN number after SEK" value="${escapeHtml(state.iban)}"></div>`;
+          actions = button('Continue','account','primary',!state.iban.trim());
+          bottom = keypad('iban');
+          break;
+        case 'account':
+          header = nav(true); title = 'Which account would you like to use?';
+          body = `<p>Select the account the money will leave.</p><div class="account-list"><button class="account-option ${state.account.startsWith('Your everyday')?'selected':''}" data-account="Your everyday account · ${balance()} SEK available"><strong>Your everyday account</strong><span>${balance()} SEK available</span></button><button class="account-option ${state.account.startsWith('Your savings')?'selected':''}" data-account="Your savings account · 12,000 SEK available"><strong>Your savings account</strong><span>12,000 SEK available</span></button></div>`;
+          break;
+        case 'amount':
+          header = nav(true); title = 'How much would you like to send?';
+          body = `<label class="field" for="amount">Amount</label><div class="currency-input"><input id="amount" name="amount" type="text" inputmode="none" value="${escapeHtml(state.amount)}"><span class="currency-suffix" aria-hidden="true">SEK</span></div>`;
+          actions = button('Continue','reference','primary',Number(state.amount)<=0);
+          bottom = keypad('amount');
+          break;
+        case 'reference':
+          header = nav(true); title = 'Add a message (optional)';
+          body = `<input id="reference" name="reference" type="text" inputmode="none" aria-label="Optional transfer message" value="${escapeHtml(state.reference)}">`;
+          actions = button('Review transfer','review');
+          bottom = qwerty('reference');
+          break;
+        case 'help':
+          header = nav(); title = 'Ask Eric for help';
+          body = `<div class="card"><div class="card-section"><h2>Eric Smith, your trusted helper</h2><p class="caption">View-only help for this transfer. Eric cannot edit, send or authorize money.</p></div><div class="card-section"><h2>What can Eric see?</h2><p class="caption">Recipient name and IBAN<br>Transfer amount and message<br>Current step and transfer status</p></div><div class="card-section help-summary"><h2>Not shared</h2><p class="caption">Balances, other transactions, passwords or authentication screens.</p><h2>You can stop sharing at any time</h2><p class="caption">Access ends when you finish the session.</p></div></div>`;
+          actions = button('Call Eric','calling') + button('Continue without help','back','secondary');
+          break;
+        case 'calling':
+          header = `<div class="calling-header">${logo}</div>`;
+          body = `<div class="content calling-screen"><img class="calling-avatar" src="assets/eric.png" alt="Eric Smith"><h1 class="calling-title" aria-label="Calling Eric">Calling Eric<span class="calling-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></h1></div>`;
+          actions = button('Cancel call','cancel-call','primary');
+          break;
+        case 'end-help':
+          header = nav(); title = 'End help with Eric?';
+          body = '<p>Eric will immediately stop seeing this transfer. You can continue on your own.</p>';
+          actions = button('End help session','confirm-end','danger') + button('Continue with Eric','continue-help','secondary');
+          break;
+        case 'review':
+          header = nav(true); title = 'Review transfer';
+          body = `<div class="card review-card"><div class="card-section">${transferDetails()}</div></div>`;
+          actions = button('Continue to confirmation','confirm') + button('Edit transfer','account','secondary');
+          break;
+        case 'confirm':
+          header = nav(false); title = 'Confirm transfer';
+          body = `<p>Enter your passcode to send the money.</p>${pinDots(state.transferPin)}`;
+          actions = (state.call?'<p class="action-note">Sharing is paused. Eric cannot see this screen or your passcode.</p>':'') + button(`Send ${money()} SEK`,'send','primary',state.transferPin.length<6) + '<p class="confirm-authorization">By confirming, you authorize this transfer.</p>';
+          bottom = keypad('transferPin');
+          break;
+        case 'sending':
+          body = `<div class="progress-wrap"><h1>Sending your transfer</h1><div class="progress"><span></span></div></div>`;
+          break;
+        case 'success':
+          header = state.call ? `<div class="nav"><div></div>${logo}<div></div></div>` : '';
+          body = `<div class="content success-content"><div class="success-mark">✓</div><h1>Transfer submitted</h1><div class="card"><div class="card-section">${detailRows([['Amount',`${money()} SEK`],['Recipient name',state.recipient],['IBAN',ibanValue()],['Status','Processing'],['Estimated arrival','Within minutes'],['Transfer reference','JS-1048']])}</div></div>${state.call?'<p>You and Eric will receive a delivery notification.</p>':''}</div>`;
+          actions = button('Return home','return-home');
+          break;
+      }
+
+      if (!body.startsWith('<div class="content') && !body.startsWith('<div class="home-content') && state.screen !== 'sending') body = `<div class="content ${state.screen==='confirm'?'confirm-content':''}">${title?`<h1>${title}</h1>`:''}${body}</div>`;
+      app.innerHTML = header + connectedBar + (state.toast?`<div class="toast" role="status" data-action="dismiss-toast" title="Tap to dismiss">${state.toast}</div>`:'') + body + (actions?`<div class="actions">${actions}</div>`:'') + bottom;
+      app.classList.remove('screen-enter');
+      if (screenChanged) {
+        void app.offsetWidth;
+        app.classList.add('screen-enter');
+      }
+      renderedScreen = renderKey;
+      updateFlowSwitcher();
+    }
+
+    app.addEventListener('input', event => {
+      if (event.target.name) {
+        if (event.target.name === 'iban') event.target.value = event.target.value.replace(/\D/g,'');
+        state[event.target.name] = event.target.value;
+        const valid = {
+          phone: state.phone.length >= 6,
+          recipient: Boolean(state.recipient.trim()),
+          iban: Boolean(state.iban.trim()),
+          amount: Number(state.amount) > 0
+        };
+        const continueButton = app.querySelector('.actions .primary');
+        if (continueButton && event.target.name in valid) continueButton.disabled = !valid[event.target.name];
+      }
+    });
+    app.addEventListener('change', event => {
+      if (event.target.name) state[event.target.name] = event.target.value;
+    });
+    app.addEventListener('click', event => {
+      const savedRecipient = event.target.closest('[data-recipient]');
+      if (savedRecipient) {
+        state.recipient = savedRecipient.dataset.recipient;
+        state.iban = savedRecipient.dataset.iban;
+        return go('account');
+      }
+      const accountOption = event.target.closest('[data-account]');
+      if (accountOption) {
+        state.account = accountOption.dataset.account;
+        return go('amount');
+      }
+      const key = event.target.closest('[data-key]')?.dataset.key;
+      if (key) {
+        const target = event.target.closest('[data-keypad]').dataset.keypad;
+        if (key === 'shift') return;
+        if (key === 'return') {
+          const primary = app.querySelector('.actions .primary:not(:disabled)');
+          if (primary) primary.click();
+          return;
+        }
+        const limits = { phone:16, loginPin:6, transferPin:6, amount:9, iban:34, reference:30 };
+        const character = key === 'space' ? ' ' : key;
+        state[target] = key === '⌫' ? state[target].slice(0,-1) : (state[target]+character).slice(0,limits[target] || 40);
+        render();
+        return;
+      }
+      const action = event.target.closest('[data-action]')?.dataset.action;
+      if (!action) return;
+      if (action === 'eric-mute') { state.ericMuted=!state.ericMuted; return render(); }
+      if (action === 'accept-eric-call') {
+        state.callIncoming=false; state.ericConnecting=true; renderedScreen=null; render();
+        clearTimeout(ericConnectTimer);
+        ericConnectTimer=setTimeout(() => {
+          if (!state.ericConnecting) return;
+          state.ericConnecting=false; state.call=true; state.screen=state.previous; renderedScreen=null; render();
+        },2200);
+        return;
+      }
+      if (action === 'decline-eric-call') { state.callIncoming=false; state.call=false; state.screen=state.previous; renderedScreen=null; return render(); }
+      if (action === 'cancel-eric-connect') { clearTimeout(ericConnectTimer); state.ericConnecting=false; state.callIncoming=false; state.call=false; state.screen=state.previous; renderedScreen=null; return render(); }
+      if (action === 'end-eric-session') { state.ericEnded=true; state.call=false; state.callIncoming=false; renderedScreen=null; return render(); }
+      if (action === 'eric-back-home') { state.ericEnded=false; state.view='jessica'; state.screen='home'; state.history=[]; renderedScreen=null; return render(); }
+      if (action === 'close-eric') { state.ericEnded=false; state.view='jessica'; renderedScreen=null; return render(); }
+      if (action === 'dismiss-toast') return dismissToast();
+      if (action === 'login-complete') return showPrimer();
+      if (action === 'back') return back();
+      if (action === 'recipient-new') { state.recipient=''; state.iban=''; return go('recipient-new'); }
+      if (action === 'recipient' && state.screen === 'home') {
+        state.amount=''; state.reference=''; state.transferPin='';
+      }
+      if (action === 'help') { state.previous=state.screen; return go('help'); }
+      if (action === 'calling') {
+        state.callIncoming=true; state.ericConnecting=false;
+        go('calling');
+        return;
+      }
+      if (action === 'cancel-call') { clearTimeout(ericConnectTimer); state.callIncoming=false; state.ericConnecting=false; state.screen=state.previous; return render(); }
+      if (action === 'end-help') { state.previous=state.screen; return go('end-help',false); }
+      if (action === 'continue-help') { state.screen=state.previous; return render(); }
+      if (action === 'confirm-end') { state.call=false; state.screen=state.previous; return showToast('Your help session with Eric has ended.'); }
+      if (action === 'send') {
+        state.balance -= Number(state.amount || 0);
+        state.screen='sending'; render();
+        setTimeout(() => { state.screen='success'; render(); }, 950);
+        return;
+      }
+      if (action === 'return-home') {
+        if (state.call) { state.previous='home'; return go('end-help'); }
+        state.screen='home'; state.history=[]; return render();
+      }
+      if (action === 'forgot-pin') return;
+      go(action);
+    });
+    flowSwitcher.addEventListener('click', event => {
+      const flow = event.target.closest('[data-flow]')?.dataset.flow;
+      if (!flow || flow === state.view) return;
+      state.view = flow;
+      renderedScreen = null;
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
