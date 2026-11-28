@@ -34,6 +34,7 @@
 
     .phone-stage { position:relative; width:393px; height:852px; flex:none }
     .phone { position:absolute; inset:0; width:393px; height:852px; overflow:hidden; border-radius:48px; background:var(--bg); display:flex; flex-direction:column; transform:scale(var(--phone-scale,1)); transform-origin:top left }
+    .phone.adam-sms-mode .status { display:none }
     .flow-switcher { position:fixed; z-index:20; top:24px; left:24px; display:flex; gap:4px; padding:4px; border:1px solid rgba(255,255,255,.45); border-radius:100px; background:rgba(255,255,255,.72); box-shadow:0 8px 24px rgba(0,0,0,.12); backdrop-filter:blur(16px) }
     .flow-switcher button { min-height:36px; padding:8px 14px; border-radius:100px; background:transparent; color:#4d4d4d; font-size:12px; font-weight:600 }
     .flow-switcher button.active { background:var(--ink); color:white }
@@ -577,6 +578,7 @@
       const screenChanged = renderedScreen !== renderKey;
       phoneFrame.classList.toggle('eric-incoming', state.callIncoming && !state.ericConnecting);
       phoneFrame.classList.toggle('eric-connecting', state.ericConnecting);
+      phoneFrame.classList.remove('adam-sms-mode');
       if (state.ericEnded) {
         app.innerHTML = `<div class="eric-ended"><div class="eric-ended-message"><img src="assets/session-check.svg" alt=""><h1>Session has ended</h1></div><div class="eric-ended-actions">${button('Back to home','eric-back-home')}${button('Close','close-eric','secondary')}</div></div>`;
       } else if (state.ericConnecting) {
@@ -602,6 +604,7 @@
       const renderKey = `adam:${state.adamScreen}`;
       const screenChanged = renderedScreen !== renderKey;
       phoneFrame.classList.remove('eric-incoming','eric-connecting');
+      phoneFrame.classList.toggle('adam-sms-mode', state.adamScreen === 'sms');
       let title='', body='', actions='', header='', bottom='', overlay='';
       const settingsBody = `<div class="content settings-content"><h1>Profile & Settings</h1><div class="settings-list"><button class="settings-row" data-action="adam-go-switch-account"><span>Switch account</span><span>Choose</span></button><div class="settings-row"><span>Contact information</span><span>View</span></div><div class="settings-row"><span>Notifications</span><span>View</span></div><div class="settings-row"><span>Security</span><span>View</span></div></div><div class="settings-group-title">Documents</div><div class="settings-list"><div class="settings-row"><span>Agreements</span><span>View</span></div><div class="settings-row"><span>Legal notices</span><span>View</span></div></div></div>`;
 
@@ -715,7 +718,7 @@
     function render() {
       if (state.view === 'eric') return renderEric();
       if (state.view === 'adam') return renderAdam();
-      phoneFrame.classList.remove('eric-incoming','eric-connecting');
+      phoneFrame.classList.remove('eric-incoming','eric-connecting','adam-sms-mode');
       const renderKey = `jessica:${state.screen}`;
       const screenChanged = renderedScreen !== renderKey;
       let title='', body='', actions='', header='', bottom='';
