@@ -27,7 +27,10 @@
       button:active { transform:none }
       .app.screen-enter { animation-duration:100ms }
       .app.primer-exit { transition-duration:100ms }
+      .tap-feedback { animation-name:tap-feedback-reduced; animation-duration:160ms }
+      .shared-progress span { animation:none; transform:none }
     }
+    @keyframes tap-feedback-reduced { from { opacity:.9 } to { opacity:0 } }
 
     .phone-stage { position:relative; width:393px; height:852px; flex:none }
     .phone { position:absolute; inset:0; width:393px; height:852px; overflow:hidden; border-radius:48px; background:var(--bg); display:flex; flex-direction:column; transform:scale(var(--phone-scale,1)); transform-origin:top left }
@@ -38,7 +41,7 @@
     .status-time { position:absolute; top:21.75px; left:53.25px }
     .status-levels { position:absolute; top:21px; right:24px; width:95.5px; height:22px; display:flex; align-items:center; justify-content:center; gap:7px; padding:1px 1px 0 0 }
     .status-levels img { display:block; flex:none }
-    .app { min-height:0; flex:1; display:flex; flex-direction:column }
+    .app { min-height:0; flex:1; position:relative; display:flex; flex-direction:column }
     .nav { height:60px; padding:4px 20px 12px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; flex:none }
     .nav .logo { width:122px; height:20px }
     .nav-side { display:flex; align-items:center }
@@ -52,7 +55,7 @@
     p { margin:0 0 18px; line-height:1.35 }
     .muted { color:var(--muted); font-size:14px }
     .caption { color:var(--muted); font-size:12px; line-height:1.25 }
-    .field { display:block; margin:20px 0 8px; font-size:14px; font-weight:600 }
+    .field { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
     input,select { width:100%; height:64px; border:1px solid #b5b5b5; border-radius:16px; background:#fff; color:var(--ink); caret-color:var(--teal); cursor:text; padding:0 14px; font-size:16px }
     input:focus,select:focus { outline:2px solid var(--teal); outline-offset:1px }
     .currency-input { position:relative }
@@ -82,24 +85,26 @@
     .detail-row span:first-child { color:var(--muted) }
     .detail-row strong { max-width:66%; text-align:right; overflow-wrap:anywhere }
 
-    .welcome { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center }
+    .welcome { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:267px 20px 12px; text-align:center }
     .welcome .logo { width:244px; height:40px }
-    .welcome h1 { margin:32px 0 0 }
+    .welcome h1 { margin:auto 0 0; line-height:1.08 }
     .primer { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center }
     .primer-avatar { width:72px; height:72px; border:3px solid white; border-radius:50%; object-fit:cover; box-shadow:0 8px 24px rgba(0,0,0,.12) }
     .primer h1 { margin:20px 0 0 }
-    .home-nav { height:60px; padding:4px 20px 12px; display:grid; grid-template-columns:40px 1fr 64px; align-items:center; gap:12px; flex:none }
+    .home-nav { height:60px; padding:4px 20px 12px; display:grid; grid-template-columns:40px 1fr auto; align-items:center; gap:12px; flex:none }
     .home-nav .logo { width:122px; height:20px; justify-self:center }
     .home-avatar { width:40px; height:40px; border:2px solid white; border-radius:50%; object-fit:cover }
     .home-help { min-height:40px; border-radius:100px; background:#ddd; font-size:12px; font-weight:600 }
+    .account-action { padding:8px 12px; background:#d9ebe7; color:#075f58; white-space:nowrap }
     .home-content { min-height:0; flex:1; position:relative; overflow:hidden }
     .debit-card { position:absolute; top:0; left:20px; width:353px; height:223px; border-radius:24px; object-fit:cover; box-shadow:0 10px 21px rgba(32,67,137,.1) }
-    .dashboard { position:absolute; inset:72px 0 0; overflow:hidden; padding:32px 20px; border-radius:32px 32px 0 0; background:white; box-shadow:0 18px 40px rgba(0,0,0,.1) }
+    .dashboard { position:absolute; inset:72px 0 0; overflow:hidden; padding:32px 20px; border-radius:32px 32px 0 0; background:white; box-shadow:0 18px 40px rgba(0,0,0,.1); display:flex; flex-direction:column }
     .dashboard h1 { margin:8px 0 28px; font-size:40px; letter-spacing:-1.5px }
     .balance-decimals { color:#8a8a8a }
     .button-row { display:flex; gap:8px }
     .button-row button { flex:1 }
-    .activity { margin-top:8px; padding:14px 14px 12px; border-radius:24px; background:#f6f6f6 }
+    .button-row.compact button { min-height:48px; padding:10px 8px; font-size:13px }
+    .activity { min-height:0; flex:1; display:flex; flex-direction:column; margin-top:8px; padding:14px 14px 12px; border-radius:24px; background:#f6f6f6 }
     .transaction { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:7px; padding:10px 12px; border-radius:16px; background:#fff; font-size:14px }
     .transaction-main { min-width:0; display:flex; align-items:center; gap:10px }
     .merchant-icon { width:32px; height:32px; flex:none; display:grid; place-items:center; overflow:hidden; border-radius:10px; background:#f1f2f4 }
@@ -114,7 +119,52 @@
     .transaction-copy small { margin-top:2px; color:var(--muted); font-size:11px }
     .transaction-amount { flex:none; font-size:13px }
     .transaction-amount.positive { color:#087a70 }
-    .see-all { display:block; margin:12px auto 0; padding:10px 16px; border:1px solid var(--teal); border-radius:100px; background:white; color:var(--teal); font-size:14px; font-weight:700 }
+    .activity-five .transaction { margin-bottom:6px; padding:7px 12px }
+    .see-all { display:block; margin:auto auto 0; padding:10px 16px; border:1px solid var(--teal); border-radius:100px; background:white; color:var(--teal); font-size:14px; font-weight:700 }
+    .managed-context { display:inline-flex; align-items:center; min-height:30px; margin-bottom:10px; padding:6px 10px; border-radius:100px; background:#d9ebe7; color:#075f58; font-size:11px; font-weight:700 }
+    .settings-content { padding-top:10px }
+    .settings-list { display:grid; gap:8px; margin-top:14px }
+    .settings-group-title { margin:20px 0 10px; font-size:16px; font-weight:700 }
+    .settings-row { width:100%; min-height:66px; display:flex; align-items:center; justify-content:space-between; padding:16px; border-radius:24px; background:white; color:var(--ink); text-align:left; font-size:14px; font-weight:600 }
+    .settings-row span:last-child { color:#075f58; font-size:12px; font-weight:700 }
+    .account-overlay { position:absolute; z-index:30; inset:-62px 0 0 }
+    .account-scrim { position:absolute; inset:0; background:rgba(0,0,0,.48) }
+    .account-sheet { position:absolute; left:0; bottom:0; width:100%; padding:28px 20px 32px; border-radius:32px 32px 0 0; background:white; box-shadow:0 -18px 40px rgba(0,0,0,.12) }
+    .account-sheet-header { display:grid; grid-template-columns:64px 1fr 64px; align-items:center; margin-bottom:18px; color:var(--muted); font-size:14px; font-weight:600; text-align:center }
+    .sheet-close { width:40px; height:40px; padding:0; display:grid; place-items:center; border-radius:50%; background:#d7d7d7; color:#5f5f5f }
+    .sheet-close-icon { position:relative; width:18px; height:18px }
+    .sheet-close-icon::before,.sheet-close-icon::after { content:''; position:absolute; top:8px; left:1px; width:16px; height:2px; border-radius:2px; background:currentColor }
+    .sheet-close-icon::before { transform:rotate(45deg) }
+    .sheet-close-icon::after { transform:rotate(-45deg) }
+    .account-switch-list { overflow:hidden; border-radius:24px; background:#f6f6f6 }
+    .switch-account-row { width:100%; min-height:64px; display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid #e6e6e6; background:transparent; color:var(--ink); text-align:left }
+    .switch-account-row:last-child { border-bottom:0 }
+    .switch-account-row img { width:40px; height:40px; flex:none; border-radius:50%; object-fit:cover; background:white }
+    .switch-account-copy { min-width:0; flex:1 }
+    .switch-account-copy strong,.switch-account-copy span { display:block }
+    .switch-account-copy strong { font-size:13px }
+    .switch-account-copy span { margin-top:4px; color:var(--muted); font-size:11px }
+    .switch-account-state { color:#075f58; font-size:11px; font-weight:700 }
+    .authority-content { padding-top:20px }
+    .authority-mark { width:56px; height:56px; margin-bottom:20px; display:grid; place-items:center; border-radius:50%; background:var(--teal); color:white; font-size:34px; font-weight:700 }
+    .authority-card { margin-top:14px }
+    .authority-card .card-section { padding:24px }
+    .authority-card .caption { margin:0 }
+    .managed-balance-label { color:var(--muted); font-size:14px; font-weight:600 }
+    .delegated-success-note { margin-top:14px; padding:18px 20px; border-radius:20px; background:#d9ebe7 }
+    .delegated-success-note strong,.delegated-success-note span { display:block }
+    .delegated-success-note strong { font-size:15px }
+    .delegated-success-note span { margin-top:6px; color:#49615e; font-size:12px; line-height:1.35 }
+    .adam-sms { min-height:0; flex:1; overflow:auto; padding:8px 20px 28px; background:#a5a5a5 }
+    .adam-sms-header { text-align:center }
+    .adam-sms-header h1 { margin-bottom:6px }
+    .adam-sms-header p { margin:0; color:#4f4f4f; font-size:12px }
+    .adam-feature-phone { display:block; width:210px; height:315px; margin:16px auto 12px; object-fit:cover; object-position:center; border-radius:28px; mix-blend-mode:multiply }
+    .adam-sms-card { padding:20px; border:1px solid #292929; border-radius:4px; background:white; box-shadow:0 3px 10px rgba(0,0,0,.08) }
+    .adam-sms-card strong,.adam-sms-card span { display:block }
+    .adam-sms-card strong { margin-bottom:14px; font-size:13px }
+    .adam-sms-card span { font-size:14px; line-height:1.42 }
+    .adam-sms-card p { margin:16px 0 0; font-size:14px; line-height:1.42 }
     .call-bar { display:flex; align-items:center; gap:10px; margin:0 20px 6px; padding:10px 12px; border-radius:18px; background:#d9ebe7; flex:none }
     .call-bar img { width:40px; height:40px; border-radius:12px; object-fit:cover }
     .call-copy { min-width:0; flex:1; font-size:11px; color:#49615e }
@@ -147,21 +197,50 @@
     .shared-transfer-row span { color:var(--muted) }
     .shared-transfer-row strong { max-width:66%; text-align:right }
     .shared-private { height:calc(100% - 62px); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px; text-align:center }
-    .shared-private-mark { width:48px; height:48px; margin-bottom:16px; border-radius:50%; background:#d9ebe7; color:#075f58; display:grid; place-items:center; font-size:22px; font-weight:700 }
+    .shared-private-mark { width:48px; height:48px; margin-bottom:16px; border-radius:50%; background:#d9ebe7; color:#075f58; display:flex; align-items:center; justify-content:center; gap:5px }
+    .shared-private-mark span { width:5px; height:18px; border-radius:3px; background:currentColor }
     .shared-private p { margin-top:8px; color:var(--muted); font-size:12px }
-    .remote-cursor { position:absolute; top:167px; right:31px; width:40px; height:40px; border:1px solid black; border-radius:50%; background:white; display:grid; place-items:center; box-shadow:0 2px 8px rgba(0,0,0,.14) }
-    .remote-cursor::after { content:''; width:28px; height:28px; border:1px solid black; border-radius:50%; background:black }
+    .shared-jessica-step { height:calc(100% - 62px); display:flex; flex-direction:column; padding:22px 18px 18px }
+    .shared-jessica-step h2 { margin-bottom:18px; font-size:20px }
+    .shared-jessica-step .prefix-input,.shared-jessica-step .currency-input { margin-bottom:16px }
+    .shared-jessica-step input { height:54px; border-radius:14px; font-size:15px; pointer-events:none }
+    .shared-jessica-step .input-prefix { font-size:15px }
+    .shared-keypad { margin-top:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:7px 12px }
+    .shared-keypad span { height:38px; display:grid; place-items:center; border-radius:12px; background:#e7e7e7; font-size:16px; font-weight:600 }
+    .shared-keypad .blank { visibility:hidden }
+    .shared-account-list { display:grid; gap:10px }
+    .shared-account-option { padding:16px; border:2px solid transparent; border-radius:18px; background:#f5f5f5 }
+    .shared-account-option.selected { border-color:var(--teal); background:#e8f3f1 }
+    .shared-account-option strong,.shared-account-option span { display:block }
+    .shared-account-option span { margin-top:4px; color:var(--muted); font-size:11px }
+    .shared-typing-note { margin-top:auto; color:var(--muted); font-size:11px; text-align:center }
+    .shared-review-button { min-height:48px; margin-top:auto; border-radius:100px; background:var(--teal); color:white; font-weight:600 }
+    .shared-progress { height:6px; margin-top:18px; overflow:hidden; border-radius:10px; background:#d9d9d9 }
+    .shared-progress span { display:block; width:72%; height:100%; border-radius:inherit; background:var(--teal); animation:shared-progress 900ms linear both }
+    @keyframes shared-progress { from { transform:translateX(-100%) } to { transform:translateX(38%) } }
+    .tap-feedback { position:absolute; z-index:100; width:36px; height:36px; margin:-18px 0 0 -18px; border:2px solid rgba(20,20,20,.72); border-radius:50%; background:rgba(255,255,255,.32); pointer-events:none; animation:tap-feedback 240ms var(--ease-out) both }
+    @keyframes tap-feedback { from { opacity:.95; transform:scale(.72) } to { opacity:0; transform:scale(1.35) } }
+    @media (prefers-reduced-motion:reduce) {
+      .tap-feedback { animation:tap-feedback-reduced 160ms ease both }
+      .shared-progress span { animation:none; transform:none }
+    }
     .eric-controls { position:absolute; top:698px; left:20px; width:353px; display:flex; align-items:flex-start; justify-content:center; gap:40px }
     .eric-control { width:64px; padding:0; background:transparent; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10px; font-weight:600 }
     .control-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:50% }
     .control-icon img { width:24px; height:24px }
     .eric-control.end .control-icon { width:56px; height:56px; background:#e20000 }
     .eric-control.active .control-icon { background:#d5d5d5 }
-    .eric-complete-toast { position:absolute; z-index:2; top:0; left:20px; width:353px; padding:18px 20px; border-radius:16px; background:var(--teal); color:white; text-align:center; font-size:14px; font-weight:600; box-shadow:0 10px 22px rgba(85,98,70,.1) }
-    .eric-ended { min-height:0; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 20px 32px }
-    .eric-ended img { width:56px; height:56px }
-    .eric-ended h1 { margin:20px 0 0 }
-    .eric-ended-actions { width:100%; display:grid; gap:16px; margin-top:auto }
+    .eric-complete-toast { position:absolute; z-index:2; top:0; left:20px; width:353px; padding:18px 20px; border-radius:16px; background:var(--teal); color:white; text-align:center; font-size:14px; font-weight:600; box-shadow:0 10px 22px rgba(85,98,70,.1); opacity:1; transform:translateY(0); transition:opacity 400ms ease,transform 400ms ease }
+    .eric-complete-toast.toast-exit { opacity:0; transform:translateY(-100%) }
+    @media (prefers-reduced-motion:reduce) {
+      .eric-complete-toast { transition:opacity 200ms ease }
+      .eric-complete-toast.toast-exit { transform:none }
+    }
+    .eric-ended { min-height:0; flex:1; display:flex; flex-direction:column; align-items:center; padding:20px 20px 32px; text-align:center }
+    .eric-ended-message { min-height:0; flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center }
+    .eric-ended-message img { width:56px; height:56px }
+    .eric-ended-message h1 { margin:20px 0 0 }
+    .eric-ended-actions { width:100%; display:grid; gap:16px }
     .eric-call-state { min-height:0; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 20px 32px; text-align:center }
     .eric-call-state .logo { width:122px; height:20px; margin-bottom:auto }
     .eric-caller-avatar { width:96px; height:96px; border-radius:50%; object-fit:cover }
@@ -223,7 +302,7 @@
     .progress span { display:block; width:40%; height:100%; border-radius:inherit; background:var(--teal); animation:progress 900ms var(--ease-out) forwards }
     @keyframes progress { to { width:100% } }
     .success-mark { width:56px; height:56px; margin-bottom:18px; border-radius:50%; background:#d9ebe7; color:#075f58; display:grid; place-items:center; font-size:26px; font-weight:700 }
-    .toast { margin:0 20px 8px; padding:18px; border-radius:18px; background:var(--teal); color:white; text-align:center; font-size:14px; font-weight:600; cursor:pointer; opacity:1; transform:translateY(0); transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out) }
+    .toast { position:absolute; z-index:40; top:0; left:20px; width:353px; margin:0; padding:18px; border-radius:18px; background:var(--teal); color:white; text-align:center; font-size:14px; font-weight:600; cursor:pointer; opacity:1; transform:translateY(0); box-shadow:0 10px 24px rgba(0,0,0,.14); transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out) }
     .toast.toast-exit { opacity:0; transform:translateY(-25%); pointer-events:none }
     @starting-style { .toast { opacity:0; transform:translateY(-25%) } }
     @media (prefers-reduced-motion:reduce) { .toast { transform:none; transition:opacity 140ms ease } .toast.toast-exit { transform:none } .calling-dots i { animation:none; opacity:1 } }
@@ -253,10 +332,15 @@
     const logo = '<img class="logo" src="assets/beside.svg" alt="Beside">';
     const state = {
       view:'jessica', screen:'welcome', history:[], previous:'recipient', call:false, callIncoming:false, toast:'',
-      ericEnded:false, ericMuted:false, ericConnecting:false,
+      ericEnded:false, ericConnecting:false, ericCompletionNotice:false,
+      ericDemoStep:'iban', ericDemoIban:'', ericDemoAmount:'', ericDemoReference:'', ericDemoTyping:false,
       phone:'', loginPin:'', transferPin:'', recipient:'Anna Berg',
       iban:'0002118437466', amount:'',
-      account:'Your everyday account · 78,500 SEK available', reference:'', balance:78500
+      account:'Your everyday account · 78,500 SEK available', reference:'', balance:78500,
+      adamScreen:'welcome', adamHistory:[], adamPhone:'', adamLoginPin:'', adamTransferPin:'',
+      adamRecipient:'Anna Smith', adamIban:'0002118437466', adamAmount:'', adamReference:'',
+      adamAccount:'Adam’s everyday account · 10,424.21 SEK available', adamBalance:10424.21,
+      adamTransferSent:false
     };
     let renderedScreen = null;
     let toastDismissTimer;
@@ -264,6 +348,10 @@
     let primerHoldTimer;
     let primerExitTimer;
     let ericConnectTimer;
+    let jessicaCallTimer;
+    let ericCompletionTimer;
+    let ericCompletionRemoveTimer;
+    let ericDemoTimers = [];
     const fitPhoneToViewport = () => {
       const availableWidth = Math.max(1, window.innerWidth - 48);
       const availableHeight = Math.max(1, window.innerHeight - 128);
@@ -289,6 +377,43 @@
     };
     const pinDots = value => `<div class="pin-dots" aria-label="${value.length} of 6 digits entered">${Array.from({length:6},(_,i)=>`<span class="pin-dot ${i<value.length?'filled':''}"></span>`).join('')}</div>`;
     const detailRows = rows => `<div class="details">${rows.map(([label,value])=>`<div class="detail-row"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`).join('')}</div>`;
+    const adamMoney = () => Number(state.adamAmount || 0).toLocaleString('en-US');
+    const adamBalance = () => Number(state.adamBalance).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const adamIbanValue = () => `SEK${state.adamIban}`;
+    const adamNav = () => `<div class="nav"><div class="nav-side">${button('‹ Back','adam-back','nav-button')}</div>${logo}<div class="nav-side"></div></div>`;
+    const adamTransactions = () => `<div class="activity activity-five"><div class="transaction"><div class="transaction-main"><div class="merchant-icon nordea"><img src="assets/nordea.svg" alt="Nordea"></div><div class="transaction-copy"><span>Money added</span><small>Just now</small></div></div><strong class="transaction-amount positive">+500</strong></div><div class="transaction"><div class="transaction-main"><div class="merchant-icon"><span aria-hidden="true">●</span></div><div class="transaction-copy"><span>Johan William</span><small>1h ago</small></div></div><strong class="transaction-amount positive">+5,000</strong></div><div class="transaction"><div class="transaction-main"><div class="merchant-icon"><img src="assets/7-eleven.svg" alt="7-Eleven"></div><div class="transaction-copy"><span>7-Eleven</span><small>12 Feb</small></div></div><strong class="transaction-amount">−19.21</strong></div><div class="transaction"><div class="transaction-main"><div class="merchant-icon circle-k"><img src="assets/circle-k.svg" alt="Circle K"></div><div class="transaction-copy"><span>Circle K</span><small>20 Jan</small></div></div><strong class="transaction-amount">−49.99</strong></div><div class="transaction"><div class="transaction-main"><div class="merchant-icon apple"><img src="assets/apple.svg" alt="Apple"></div><div class="transaction-copy"><span>Apple</span><small>App Store · 18 Jan</small></div></div><strong class="transaction-amount">−129.00</strong></div>${button('See all','adam-noop','see-all')}</div>`;
+    const adamTransferDetails = () => detailRows([
+      ['From',state.adamAccount.split(' · ')[0]], ['To',state.adamRecipient], ['IBAN',adamIbanValue()],
+      ['Amount',`${adamMoney()} SEK`], ['Fee','0 SEK'], ['Message',state.adamReference || 'None']
+    ]);
+
+    function adamGo(screen, remember=true) {
+      if (remember) state.adamHistory.push(state.adamScreen);
+      state.adamScreen = screen;
+      render();
+    }
+    function adamBack() {
+      state.adamScreen = state.adamHistory.pop() || 'home-eric';
+      render();
+    }
+    function showAdamPrimer() {
+      clearTimeout(primerHoldTimer);
+      clearTimeout(primerExitTimer);
+      state.adamScreen = 'primer';
+      render();
+      primerHoldTimer = setTimeout(() => {
+        if (state.view !== 'adam' || state.adamScreen !== 'primer') return;
+        app.classList.remove('screen-enter');
+        app.classList.add('primer-exit');
+        primerExitTimer = setTimeout(() => {
+          if (state.view !== 'adam' || state.adamScreen !== 'primer') return;
+          app.classList.remove('primer-exit');
+          state.adamScreen = 'home-eric';
+          state.adamHistory = [];
+          render();
+        },180);
+      },1600);
+    }
 
     function go(screen, remember=true) {
       if (remember) state.history.push(state.screen);
@@ -344,35 +469,116 @@
       });
     }
 
-    function sharedJessicaScreen() {
-      const privateStep = ['welcome','phone','login-pin','primer','confirm'].includes(state.screen);
-      const header = `<div class="shared-screen-header"><img src="assets/jessica.png" alt="Jessica"><div><strong>Jessica’s screen</strong><span>Read-only help session</span></div><span class="live-badge">Live</span></div>`;
-      if (privateStep) {
-        return header + `<div class="shared-private"><div class="shared-private-mark">✓</div><h2>Sharing paused</h2><p>Jessica is completing a private step. You cannot see passwords or authentication screens.</p></div>`;
-      }
-      const titles = {
-        recipient:'Choosing a recipient', 'recipient-new':'Entering recipient details', iban:'Entering account number',
-        account:'Choosing an account', amount:'Entering an amount', reference:'Adding a message',
-        review:'Reviewing the transfer', help:'Starting the help session', calling:'Connecting the call',
-        success:'Transfer submitted', sending:'Sending the transfer', home:'Jessica’s dashboard'
+    function clearEricDemoTimers() {
+      ericDemoTimers.forEach(clearTimeout);
+      ericDemoTimers = [];
+      clearTimeout(ericCompletionTimer);
+      clearTimeout(ericCompletionRemoveTimer);
+      state.ericDemoTyping = false;
+      state.ericCompletionNotice = false;
+    }
+
+    function queueEricDemo(callback, delay) {
+      const timer = setTimeout(callback, delay);
+      ericDemoTimers.push(timer);
+    }
+
+    function showEricCompletionNotice() {
+      state.ericDemoStep = 'success';
+      state.ericCompletionNotice = true;
+      render();
+      clearTimeout(ericCompletionTimer);
+      clearTimeout(ericCompletionRemoveTimer);
+      ericCompletionTimer = setTimeout(() => {
+        const toast = app.querySelector('.eric-complete-toast');
+        if (toast) toast.classList.add('toast-exit');
+        ericCompletionRemoveTimer = setTimeout(() => {
+          state.ericCompletionNotice = false;
+          if (state.view === 'eric' && state.call) render();
+        }, 400);
+      }, 2400);
+    }
+
+    function showEricTap(event) {
+      const bounds = phoneFrame.getBoundingClientRect();
+      const scale = bounds.width / phoneFrame.offsetWidth;
+      const marker = document.createElement('span');
+      marker.className = 'tap-feedback';
+      marker.style.left = `${(event.clientX - bounds.left) / scale}px`;
+      marker.style.top = `${(event.clientY - bounds.top) / scale}px`;
+      marker.setAttribute('aria-hidden','true');
+      phoneFrame.appendChild(marker);
+      marker.addEventListener('animationend', () => marker.remove(), { once:true });
+      queueEricDemo(() => marker.remove(), 320);
+    }
+
+    function typeEricDemo(field, value, nextStep) {
+      state.ericDemoTyping = true;
+      state[field] = '';
+      render();
+      const addCharacter = index => {
+        if (state.view !== 'eric' || !state.call) return;
+        state[field] += value[index];
+        render();
+        if (index + 1 < value.length) {
+          queueEricDemo(() => addCharacter(index + 1), 88 + ((index * 37) % 74));
+          return;
+        }
+        queueEricDemo(() => {
+          state.ericDemoTyping = false;
+          state.ericDemoStep = nextStep;
+          render();
+        }, 520);
       };
+      queueEricDemo(() => addCharacter(0), 180);
+    }
+
+    function advanceEricDemo() {
+      if (state.ericDemoTyping) return;
+      if (state.ericDemoStep === 'iban') return typeEricDemo('ericDemoIban','0002118251842','account');
+      if (state.ericDemoStep === 'account') {
+        state.ericDemoTyping = true;
+        render();
+        queueEricDemo(() => { state.ericDemoTyping=false; state.ericDemoStep='amount'; render(); }, 620);
+        return;
+      }
+      if (state.ericDemoStep === 'amount') return typeEricDemo('ericDemoAmount','2121','reference');
+      if (state.ericDemoStep === 'reference') return typeEricDemo('ericDemoReference','Birthday gift','review');
+      if (state.ericDemoStep === 'review') {
+        state.ericDemoTyping = true;
+        queueEricDemo(() => { state.ericDemoTyping=false; state.ericDemoStep='private'; render(); }, 360);
+        queueEricDemo(() => { state.ericDemoStep='sending'; render(); }, 2500);
+        queueEricDemo(showEricCompletionNotice, 3550);
+      }
+    }
+
+    const sharedNumberPad = () => `<div class="shared-keypad" aria-hidden="true">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(key => `<span class="${key ? '' : 'blank'}">${key}</span>`).join('')}</div>`;
+
+    function sharedJessicaScreen() {
+      const header = `<div class="shared-screen-header"><img src="assets/jessica.png" alt="Jessica"><div><strong>Jessica’s screen</strong></div><span class="live-badge">Live</span></div>`;
+      if (state.ericDemoStep === 'private') {
+        return header + `<div class="shared-private"><div class="shared-private-mark" role="img" aria-label="Paused"><span></span><span></span></div><h2>Sharing paused</h2><p>Jessica is completing a private step. You cannot see passwords or authentication screens.</p></div>`;
+      }
+      if (state.ericDemoStep === 'iban') return header + `<div class="shared-jessica-step"><h2>Enter their IBAN</h2><div class="prefix-input"><span class="input-prefix">SEK</span><input aria-label="IBAN" value="${escapeHtml(state.ericDemoIban)}" readonly></div>${sharedNumberPad()}</div>`;
+      if (state.ericDemoStep === 'account') return header + `<div class="shared-jessica-step"><h2>Which account would you like to use?</h2><div class="shared-account-list"><div class="shared-account-option ${state.ericDemoTyping?'selected':''}"><strong>Your everyday account</strong><span>78,500 SEK available</span></div><div class="shared-account-option"><strong>Your savings account</strong><span>12,000 SEK available</span></div></div><p class="shared-typing-note">Jessica is choosing an account</p></div>`;
+      if (state.ericDemoStep === 'amount') return header + `<div class="shared-jessica-step"><h2>How much would you like to send?</h2><div class="currency-input"><input aria-label="Amount" value="${escapeHtml(state.ericDemoAmount)}" readonly><span class="currency-suffix">SEK</span></div>${sharedNumberPad()}</div>`;
+      if (state.ericDemoStep === 'reference') return header + `<div class="shared-jessica-step"><h2>Add a message (optional)</h2><input aria-label="Message" value="${escapeHtml(state.ericDemoReference)}" readonly><p class="shared-typing-note">Jessica is typing a message</p></div>`;
       const rows = [
-        ['Recipient',state.recipient || 'Not selected'],
-        ['Account number',state.iban ? ibanValue() : 'Not entered'],
-        ['From',state.account.split(' · ')[0]],
-        ['Amount',state.amount ? `${money()} SEK` : 'Not entered'],
-        ['Message',state.reference || 'None']
+        ['From','Your everyday account'], ['To','Johan William'], ['IBAN','SEK0002118251842'],
+        ['Amount','2,121 SEK'], ['Fee','0 SEK'], ['Message','Birthday gift']
       ].map(([label,value]) => `<div class="shared-transfer-row"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`).join('');
-      return header + `<div class="shared-screen-body"><h2>${titles[state.screen] || 'Transfer in progress'}</h2><div class="shared-transfer-card">${rows}</div></div>`;
+      if (state.ericDemoStep === 'sending') return header + `<div class="shared-jessica-step"><h2>Sending the transfer</h2><p class="caption">Jessica has authorized the payment.</p><div class="shared-progress"><span></span></div></div>`;
+      if (state.ericDemoStep === 'success') return header + `<div class="shared-screen-body"><h2>Transfer submitted</h2><div class="shared-transfer-card">${rows}<div class="shared-transfer-row"><span>Status</span><strong>Processing</strong></div></div></div>`;
+      return header + `<div class="shared-jessica-step"><h2>Review transfer</h2><div class="shared-transfer-card">${rows}</div><button class="shared-review-button" type="button" tabindex="-1">Continue to confirmation</button></div>`;
     }
 
     function renderEric() {
-      const renderKey = `eric:${state.ericEnded}:${state.callIncoming}:${state.ericConnecting}:${state.call}:${state.screen}`;
+      const renderKey = `eric:${state.ericEnded}:${state.callIncoming}:${state.ericConnecting}:${state.call}:${state.ericDemoStep}`;
       const screenChanged = renderedScreen !== renderKey;
       phoneFrame.classList.toggle('eric-incoming', state.callIncoming && !state.ericConnecting);
       phoneFrame.classList.toggle('eric-connecting', state.ericConnecting);
       if (state.ericEnded) {
-        app.innerHTML = `<div class="eric-ended"><img src="assets/session-check.svg" alt=""><h1>Session has ended</h1><div class="eric-ended-actions">${button('Back to home','eric-back-home')}${button('Close','close-eric','secondary')}</div></div>`;
+        app.innerHTML = `<div class="eric-ended"><div class="eric-ended-message"><img src="assets/session-check.svg" alt=""><h1>Session has ended</h1></div><div class="eric-ended-actions">${button('Back to home','eric-back-home')}${button('Close','close-eric','secondary')}</div></div>`;
       } else if (state.ericConnecting) {
         app.innerHTML = `<div class="eric-connecting-screen"><div><h1>Jessica</h1><p>Connecting...</p></div><button class="connecting-end" data-action="cancel-eric-connect" aria-label="End call"><img src="assets/eric-end-call.svg" alt=""></button></div>`;
       } else if (state.callIncoming) {
@@ -380,8 +586,8 @@
       } else if (!state.call) {
         app.innerHTML = `<div class="eric-call-state">${logo}<div><h1>No active help request</h1><p>Jessica needs to call you before her shared screen appears.</p></div></div>`;
       } else {
-        const completed = state.screen === 'success' ? '<div class="eric-complete-toast">✓&nbsp;&nbsp; Jessica completed her payment</div>' : '';
-        app.innerHTML = `<div class="eric-view">${completed}<div class="eric-share-surface">${sharedJessicaScreen()}</div>${['welcome','phone','login-pin','primer','confirm'].includes(state.screen)?'':'<div class="remote-cursor" aria-hidden="true"></div>'}<div class="eric-controls"><button class="eric-control ${state.ericMuted?'active':''}" data-action="eric-mute"><span class="control-icon"><img src="assets/eric-mic.svg" alt=""></span><span>${state.ericMuted?'Unmute':'Mute'}</span></button><button class="eric-control end" data-action="end-eric-session"><span class="control-icon"><img src="assets/eric-end-call.svg" alt=""></span><span>End</span></button></div></div>`;
+        const completed = state.ericCompletionNotice ? '<div class="eric-complete-toast">Jessica completed her payment</div>' : '';
+        app.innerHTML = `<div class="eric-view">${completed}<div class="eric-share-surface">${sharedJessicaScreen()}</div><div class="eric-controls"><button class="eric-control end" data-action="end-eric-session"><span class="control-icon"><img src="assets/eric-end-call.svg" alt=""></span><span>End</span></button></div></div>`;
       }
       app.classList.remove('primer-exit','screen-enter');
       if (screenChanged) {
@@ -393,10 +599,110 @@
     }
 
     function renderAdam() {
-      const renderKey = 'adam';
+      const renderKey = `adam:${state.adamScreen}`;
       const screenChanged = renderedScreen !== renderKey;
       phoneFrame.classList.remove('eric-incoming','eric-connecting');
-      app.innerHTML = `<div class="content welcome">${logo}<h1>Eric Helping Adam</h1></div>`;
+      let title='', body='', actions='', header='', bottom='', overlay='';
+      const settingsBody = `<div class="content settings-content"><h1>Profile & Settings</h1><div class="settings-list"><button class="settings-row" data-action="adam-go-switch-account"><span>Switch account</span><span>Choose</span></button><div class="settings-row"><span>Contact information</span><span>View</span></div><div class="settings-row"><span>Notifications</span><span>View</span></div><div class="settings-row"><span>Security</span><span>View</span></div></div><div class="settings-group-title">Documents</div><div class="settings-list"><div class="settings-row"><span>Agreements</span><span>View</span></div><div class="settings-row"><span>Legal notices</span><span>View</span></div></div></div>`;
+
+      switch (state.adamScreen) {
+        case 'welcome':
+          body = `<div class="content welcome">${logo}<h1>Banking together,<br>on your terms</h1></div>`;
+          actions = button('Enter','adam-go-phone') + button('Create Beside account','adam-noop','text-action');
+          break;
+        case 'phone':
+          header = adamNav(); title = 'What is your phone number?';
+          body = `<label class="field" for="adam-phone">Phone number</label><input id="adam-phone" name="adamPhone" type="text" inputmode="none" value="${escapeHtml(state.adamPhone)}">`;
+          actions = button('Continue','adam-go-login-pin','primary',state.adamPhone.length<6);
+          bottom = keypad('adamPhone');
+          break;
+        case 'login-pin':
+          header = adamNav(); title = 'Enter your PIN';
+          body = '<p>Enter your 6-digit PIN to sign in.</p>' + pinDots(state.adamLoginPin) + '<button class="text-action" data-action="forgot-pin">Forgot PIN code?</button>';
+          actions = button('Sign in','adam-login-complete','primary',state.adamLoginPin.length<6);
+          bottom = keypad('adamLoginPin');
+          break;
+        case 'primer':
+          body = '<div class="content primer"><img class="primer-avatar" src="assets/eric-account.png" alt="Eric"><h1>Welcome, Eric</h1></div>';
+          break;
+        case 'home-eric':
+          header = `<div class="home-nav"><img class="home-avatar" src="assets/eric-account.png" alt="Eric">${logo}${button('Manage accounts','adam-go-profile','home-help account-action')}</div>`;
+          body = `<div class="home-content"><img class="debit-card" src="assets/debit-card.png" alt="Your debit card"><div class="dashboard"><span class="muted">Total Balance</span><h1>20,980<span class="balance-decimals">.00</span> SEK</h1><div class="button-row compact">${button('Move money','adam-noop')}${button('Send money','adam-noop')}</div><h2 style="margin-top:24px">Activity</h2>${adamTransactions()}</div></div>`;
+          break;
+        case 'profile':
+          header = adamNav(); body = settingsBody;
+          actions = button('Log out','adam-noop','secondary');
+          break;
+        case 'switch-account':
+          header = adamNav(); body = settingsBody;
+          overlay = `<div class="account-overlay"><div class="account-scrim"></div><div class="account-sheet"><div class="account-sheet-header"><button class="sheet-close" data-action="adam-back" aria-label="Close"><span class="sheet-close-icon" aria-hidden="true"></span></button><span>Switch account</span><span></span></div><div class="account-switch-list"><div class="switch-account-row"><img src="assets/eric-account.png" alt="Eric"><div class="switch-account-copy"><strong>Eric Smith</strong><span>Your personal account</span></div><span class="switch-account-state">Current</span></div><button class="switch-account-row" data-action="adam-go-authority"><img src="assets/adam.png" alt="Adam"><span class="switch-account-copy"><strong>Adam Smith</strong><span>Account ending 4432</span></span><span class="switch-account-state">Select</span></button><div class="switch-account-row"><img src="assets/jessica-account.png" alt="Jessica"><div class="switch-account-copy"><strong>Jessica Smith</strong><span>View-only help</span></div></div></div></div></div>`;
+          break;
+        case 'authority':
+          body = `<div class="content authority-content"><div class="authority-mark" aria-hidden="true">!</div><h1>Manage Adam’s banking</h1><div class="card authority-card"><div class="card-section"><h2>What you can do</h2><p class="caption">Prepare and authorize bank transfers from Adam’s account within the permissions he granted you.</p></div><div class="card-section"><h2>Outside your authority</h2><p class="caption">You cannot change account ownership, give access to someone else or change Adam’s permissions.</p></div></div></div>`;
+          actions = button('Open Adam’s account','adam-open-account') + button('Go back','adam-back','secondary');
+          break;
+        case 'home-adam':
+          header = `<div class="home-nav"><img class="home-avatar" src="assets/adam.png" alt="Adam">${logo}${button('Switch account','adam-go-profile','home-help account-action')}</div>`;
+          body = `<div class="home-content" ${state.adamTransferSent?'data-action="adam-show-sms"':''}><img class="debit-card" src="assets/debit-card.png" alt="Adam’s debit card"><div class="dashboard"><span class="managed-context">You’re managing Adam’s account</span><span class="managed-balance-label">Total Balance</span><h1>${adamBalance().split('.')[0]}<span class="balance-decimals">.${adamBalance().split('.')[1]}</span> SEK</h1><div class="button-row compact">${button('Move money','adam-noop')}${button('Send money','adam-go-recipient')}</div><h2 style="margin-top:24px">Activity</h2>${adamTransactions()}</div></div>`;
+          break;
+        case 'sms':
+          body = `<div class="adam-sms"><div class="adam-sms-header"><h1>Adam has been notified</h1><p>SMS sent to his phone</p></div><img class="adam-feature-phone" src="assets/adam-feature-phone.png" alt="Adam’s feature phone"><div class="adam-sms-card"><strong>Message to Adam</strong><span>Eric Smith initiated a transfer of ${adamMoney()} SEK from your account to ${escapeHtml(state.adamRecipient)} on your behalf. It is processing and is expected to arrive within minutes.</span><p>Ref: AS-2086.</p><p>If you have any questions, call +07231232 for assistance.</p></div></div>`;
+          break;
+        case 'recipient':
+          header = adamNav(); title = 'Who would you like to send money to?';
+          body = `<p>Select a saved recipient.</p><div class="saved-list"><button class="saved-recipient" data-adam-recipient="Anna Smith" data-adam-iban="0002118437466"><strong>Anna Smith</strong><span>Granddaughter · IBAN ending 7466</span></button><button class="saved-recipient" data-adam-recipient="Jessica Smith" data-adam-iban="000211842123"><strong>Jessica Smith</strong><span>Saved recipient · IBAN ending 2123</span></button></div>`;
+          actions = button('Enter a new recipient','adam-new-recipient','secondary');
+          break;
+        case 'recipient-new':
+          header = adamNav(); title = 'Enter recipient name';
+          body = `<p>Use the name shown on their bank account.</p><input id="adam-recipient" name="adamRecipient" type="text" aria-label="Recipient name" value="${escapeHtml(state.adamRecipient)}" autocomplete="off">`;
+          actions = button('Continue','adam-go-iban','primary',!state.adamRecipient.trim());
+          bottom = qwerty('adamRecipient');
+          break;
+        case 'iban':
+          header = adamNav(); title = 'Enter their IBAN';
+          body = `<div class="prefix-input"><span class="input-prefix" aria-hidden="true">SEK</span><input id="adam-iban" name="adamIban" type="text" inputmode="none" aria-label="IBAN number after SEK" value="${escapeHtml(state.adamIban)}"></div>`;
+          actions = button('Continue','adam-go-account','primary',!state.adamIban.trim());
+          bottom = keypad('adamIban');
+          break;
+        case 'account':
+          header = adamNav(); title = 'Which account should the money leave?';
+          body = `<div class="account-list"><button class="account-option ${state.adamAccount.startsWith('Adam’s everyday')?'selected':''}" data-adam-account="Adam’s everyday account · ${adamBalance()} SEK available"><strong>Adam’s everyday account</strong><span>${adamBalance()} SEK available</span></button><button class="account-option ${state.adamAccount.startsWith('Adam’s savings')?'selected':''}" data-adam-account="Adam’s savings account · 6,800 SEK available"><strong>Adam’s savings account</strong><span>6,800 SEK available</span></button></div>`;
+          break;
+        case 'amount':
+          header = adamNav(); title = 'How much would you like to send?';
+          body = `<label class="field" for="adam-amount">Amount</label><div class="currency-input"><input id="adam-amount" name="adamAmount" type="text" inputmode="none" value="${escapeHtml(state.adamAmount)}"><span class="currency-suffix" aria-hidden="true">SEK</span></div>`;
+          actions = button('Continue','adam-go-reference','primary',Number(state.adamAmount)<=0);
+          bottom = keypad('adamAmount');
+          break;
+        case 'reference':
+          header = adamNav(); title = 'Add a message (optional)';
+          body = `<input id="adam-reference" name="adamReference" type="text" inputmode="none" aria-label="Optional transfer message" value="${escapeHtml(state.adamReference)}">`;
+          actions = button('Review transfer','adam-go-review');
+          bottom = qwerty('adamReference');
+          break;
+        case 'review':
+          header = adamNav(); title = 'Review transfer';
+          body = `<div class="card review-card"><div class="card-section">${adamTransferDetails()}${detailRows([['Account owner','Adam Smith'],['Authorized by','You · Eric Smith']])}</div></div>`;
+          actions = button('Continue to confirmation','adam-go-confirm') + button('Edit transfer','adam-go-account','secondary');
+          break;
+        case 'confirm':
+          header = adamNav(); title = 'Enter your passcode';
+          body = `<p>Enter your passcode to send the money.</p>${pinDots(state.adamTransferPin)}`;
+          actions = button(`Send ${adamMoney()} SEK`,'adam-send-transfer','primary',state.adamTransferPin.length<6) + '<p class="confirm-authorization">You are authorizing this transfer on Adam’s behalf.</p>';
+          bottom = keypad('adamTransferPin');
+          break;
+        case 'sending':
+          body = `<div class="progress-wrap"><h1>Sending your transfer</h1><div class="progress"><span></span></div></div>`;
+          break;
+        case 'success':
+          body = `<div class="content success-content"><div class="success-mark">✓</div><h1>Transfer submitted</h1><div class="card"><div class="card-section">${detailRows([['Amount',`${adamMoney()} SEK`],['Recipient name',state.adamRecipient],['IBAN',adamIbanValue()],['From',state.adamAccount.split(' · ')[0]],['Authorized by','Eric Smith'],['Status','Processing'],['Transfer reference','AS-2086']])}</div></div><div class="delegated-success-note"><strong>Adam will receive an SMS</strong><span>It will confirm that you initiated this transfer on his behalf and notify him when it arrives.</span></div></div>`;
+          actions = button('Return to Adam’s account','adam-return-home');
+          break;
+      }
+
+      if (!body.startsWith('<div class="content') && !body.startsWith('<div class="home-content') && !body.startsWith('<div class="adam-sms') && state.adamScreen !== 'sending') body = `<div class="content ${state.adamScreen==='confirm'?'confirm-content':''}">${title?`<h1>${title}</h1>`:''}${body}</div>`;
+      app.innerHTML = header + body + (actions?`<div class="actions">${actions}</div>`:'') + bottom + overlay;
       app.classList.remove('primer-exit','screen-enter');
       if (screenChanged) {
         void app.offsetWidth;
@@ -418,7 +724,7 @@
 
       switch (state.screen) {
         case 'welcome':
-          body = `<div class="content welcome">${logo}<h1>Banking together, on your terms.</h1></div>`;
+          body = `<div class="content welcome">${logo}<h1>Banking together,<br>on your terms</h1></div>`;
           actions = button('Enter','phone') + button('Create Beside account','phone','text-action');
           break;
         case 'phone':
@@ -461,7 +767,7 @@
           break;
         case 'account':
           header = nav(true); title = 'Which account would you like to use?';
-          body = `<p>Select the account the money will leave.</p><div class="account-list"><button class="account-option ${state.account.startsWith('Your everyday')?'selected':''}" data-account="Your everyday account · ${balance()} SEK available"><strong>Your everyday account</strong><span>${balance()} SEK available</span></button><button class="account-option ${state.account.startsWith('Your savings')?'selected':''}" data-account="Your savings account · 12,000 SEK available"><strong>Your savings account</strong><span>12,000 SEK available</span></button></div>`;
+          body = `<div class="account-list"><button class="account-option ${state.account.startsWith('Your everyday')?'selected':''}" data-account="Your everyday account · ${balance()} SEK available"><strong>Your everyday account</strong><span>${balance()} SEK available</span></button><button class="account-option ${state.account.startsWith('Your savings')?'selected':''}" data-account="Your savings account · 12,000 SEK available"><strong>Your savings account</strong><span>12,000 SEK available</span></button></div>`;
           break;
         case 'amount':
           header = nav(true); title = 'How much would you like to send?';
@@ -524,13 +830,17 @@
 
     app.addEventListener('input', event => {
       if (event.target.name) {
-        if (event.target.name === 'iban') event.target.value = event.target.value.replace(/\D/g,'');
+        if (event.target.name === 'iban' || event.target.name === 'adamIban') event.target.value = event.target.value.replace(/\D/g,'');
         state[event.target.name] = event.target.value;
         const valid = {
           phone: state.phone.length >= 6,
           recipient: Boolean(state.recipient.trim()),
           iban: Boolean(state.iban.trim()),
-          amount: Number(state.amount) > 0
+          amount: Number(state.amount) > 0,
+          adamPhone: state.adamPhone.length >= 6,
+          adamRecipient: Boolean(state.adamRecipient.trim()),
+          adamIban: Boolean(state.adamIban.trim()),
+          adamAmount: Number(state.adamAmount) > 0
         };
         const continueButton = app.querySelector('.actions .primary');
         if (continueButton && event.target.name in valid) continueButton.disabled = !valid[event.target.name];
@@ -540,6 +850,21 @@
       if (event.target.name) state[event.target.name] = event.target.value;
     });
     app.addEventListener('click', event => {
+      if (state.view === 'eric' && state.call && !state.ericEnded) {
+        showEricTap(event);
+        if (!event.target.closest('.eric-controls')) advanceEricDemo();
+      }
+      const adamRecipient = event.target.closest('[data-adam-recipient]');
+      if (adamRecipient) {
+        state.adamRecipient = adamRecipient.dataset.adamRecipient;
+        state.adamIban = adamRecipient.dataset.adamIban;
+        return adamGo('account');
+      }
+      const adamAccountOption = event.target.closest('[data-adam-account]');
+      if (adamAccountOption) {
+        state.adamAccount = adamAccountOption.dataset.adamAccount;
+        return adamGo('amount');
+      }
       const savedRecipient = event.target.closest('[data-recipient]');
       if (savedRecipient) {
         state.recipient = savedRecipient.dataset.recipient;
@@ -560,7 +885,7 @@
           if (primary) primary.click();
           return;
         }
-        const limits = { phone:16, loginPin:6, transferPin:6, amount:9, iban:34, reference:30 };
+        const limits = { phone:16, loginPin:6, transferPin:6, amount:9, iban:34, reference:30, adamPhone:16, adamLoginPin:6, adamTransferPin:6, adamRecipient:40, adamIban:34, adamAmount:9, adamReference:30 };
         const character = key === 'space' ? ' ' : key;
         state[target] = key === '⌫' ? state[target].slice(0,-1) : (state[target]+character).slice(0,limits[target] || 40);
         render();
@@ -568,19 +893,56 @@
       }
       const action = event.target.closest('[data-action]')?.dataset.action;
       if (!action) return;
-      if (action === 'eric-mute') { state.ericMuted=!state.ericMuted; return render(); }
+      if (action === 'adam-noop') return;
+      if (action === 'adam-back') return adamBack();
+      if (action === 'adam-login-complete') return showAdamPrimer();
+      if (action === 'adam-new-recipient') {
+        state.adamRecipient=''; state.adamIban=''; return adamGo('recipient-new');
+      }
+      if (action === 'adam-open-account') {
+        state.adamScreen='home-adam'; state.adamHistory=[]; return render();
+      }
+      if (action === 'adam-go-recipient') {
+        state.adamAmount=''; state.adamReference=''; state.adamTransferPin=''; state.adamTransferSent=false;
+        return adamGo('recipient');
+      }
+      if (action.startsWith('adam-go-')) return adamGo(action.slice('adam-go-'.length));
+      if (action === 'adam-send-transfer') {
+        if (!state.adamTransferSent) {
+          state.adamBalance -= Number(state.adamAmount || 0);
+          state.adamTransferSent = true;
+        }
+        state.adamScreen='sending'; render();
+        setTimeout(() => {
+          if (state.adamScreen !== 'sending') return;
+          state.adamScreen='success'; render();
+        },950);
+        return;
+      }
+      if (action === 'adam-return-home') {
+        state.adamScreen='home-adam'; state.adamHistory=[];
+        render();
+        return;
+      }
+      if (action === 'adam-show-sms') {
+        state.adamScreen='sms';
+        renderedScreen=null;
+        return render();
+      }
       if (action === 'accept-eric-call') {
         state.callIncoming=false; state.ericConnecting=true; renderedScreen=null; render();
         clearTimeout(ericConnectTimer);
         ericConnectTimer=setTimeout(() => {
           if (!state.ericConnecting) return;
-          state.ericConnecting=false; state.call=true; state.screen=state.previous; renderedScreen=null; render();
+          state.ericConnecting=false; state.call=true; state.screen=state.previous;
+          state.ericDemoStep='iban'; state.ericDemoIban=''; state.ericDemoAmount=''; state.ericDemoReference='';
+          renderedScreen=null; render();
         },2200);
         return;
       }
       if (action === 'decline-eric-call') { state.callIncoming=false; state.call=false; state.screen=state.previous; renderedScreen=null; return render(); }
       if (action === 'cancel-eric-connect') { clearTimeout(ericConnectTimer); state.ericConnecting=false; state.callIncoming=false; state.call=false; state.screen=state.previous; renderedScreen=null; return render(); }
-      if (action === 'end-eric-session') { state.ericEnded=true; state.call=false; state.callIncoming=false; renderedScreen=null; return render(); }
+      if (action === 'end-eric-session') { clearEricDemoTimers(); state.ericEnded=true; state.call=false; state.callIncoming=false; renderedScreen=null; return render(); }
       if (action === 'eric-back-home') { state.ericEnded=false; state.view='jessica'; state.screen='home'; state.history=[]; renderedScreen=null; return render(); }
       if (action === 'close-eric') { state.ericEnded=false; state.view='jessica'; renderedScreen=null; return render(); }
       if (action === 'dismiss-toast') return dismissToast();
@@ -594,9 +956,18 @@
       if (action === 'calling') {
         state.callIncoming=true; state.ericConnecting=false;
         go('calling');
+        clearTimeout(jessicaCallTimer);
+        jessicaCallTimer = setTimeout(() => {
+          if (state.view !== 'jessica' || state.screen !== 'calling') return;
+          state.callIncoming=false;
+          state.call=true;
+          state.screen=state.previous;
+          renderedScreen=null;
+          render();
+        }, 2600);
         return;
       }
-      if (action === 'cancel-call') { clearTimeout(ericConnectTimer); state.callIncoming=false; state.ericConnecting=false; state.screen=state.previous; return render(); }
+      if (action === 'cancel-call') { clearTimeout(ericConnectTimer); clearTimeout(jessicaCallTimer); state.callIncoming=false; state.ericConnecting=false; state.screen=state.previous; return render(); }
       if (action === 'end-help') { state.previous=state.screen; return go('end-help',false); }
       if (action === 'continue-help') { state.screen=state.previous; return render(); }
       if (action === 'confirm-end') { state.call=false; state.screen=state.previous; return showToast('Your help session with Eric has ended.'); }
@@ -615,7 +986,29 @@
     });
     flowSwitcher.addEventListener('click', event => {
       const flow = event.target.closest('[data-flow]')?.dataset.flow;
-      if (!flow || flow === state.view) return;
+      if (!flow) return;
+      if (flow === 'eric') {
+        clearTimeout(ericConnectTimer);
+        clearTimeout(jessicaCallTimer);
+        clearEricDemoTimers();
+        state.view='eric';
+        state.ericEnded=false;
+        state.call=false;
+        state.callIncoming=true;
+        state.ericConnecting=false;
+        state.screen='iban';
+        state.previous='iban';
+        state.ericDemoStep='iban';
+        state.ericDemoIban='';
+        state.ericDemoAmount='';
+        state.ericDemoReference='';
+        state.transferPin='';
+        renderedScreen=null;
+        render();
+        return;
+      }
+      if (flow === state.view) return;
+      clearEricDemoTimers();
       state.view = flow;
       renderedScreen = null;
       render();
